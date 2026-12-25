@@ -98,7 +98,7 @@ section.background-secondary {
   color: #555555;
 }
 .text-gray-light {
-  color: #999999;
+  color: #555555;
 }
 .text-gray-lighter {
   color: #cdcdcd;
@@ -317,7 +317,9 @@ SIDEBAR + RIGHT COLUMN
 =====================
 */
 #sidebar {
-  padding-top: 40px;
+  padding-top: 18px;
+  padding-left: 36px;
+  padding-right: 0px;
 }
 .sidebar-content {
     z-index: 0;
@@ -330,7 +332,7 @@ SIDEBAR + RIGHT COLUMN
   }
 }
 .sidebar-heading {
-  font-size: 18px;
+  font-size: 24px;
   text-transform: uppercase;
   letter-spacing: 0.1em;
 }
@@ -347,13 +349,13 @@ SIDEBAR + RIGHT COLUMN
   text-decoration: none;
 }
 .sidebar-p {
-  color: #999999;
+  color: #555555;
   font-size: 14px;
 }
 .sidebar-menu {
   list-style-type: none;
-  padding-left: 20px;
-  margin-bottom: 40px;
+  padding-left: 12px;
+  margin-bottom: 12px;
 }
 .sidebar-menu li {
   margin-bottom: 5px;
@@ -365,7 +367,7 @@ SIDEBAR + RIGHT COLUMN
   font-family: 'FontAwesome';
   content: '\f105';
   margin: 0 5px 0 -15px;
-  color: #999999;
+  color: #555555;
 }
 .sidebar-menu li.active a {
   color: #379392;
@@ -382,7 +384,9 @@ SIDEBAR + RIGHT COLUMN
   color: #379392;
 }
 .content-column {
-  padding-top: 40px;
+  padding-top: 26px;
+  padding-left: 36px;
+  padding-right: 36px;
 }
 .content-column.white-background {
   background: #fff;
@@ -395,7 +399,7 @@ SIDEBAR + RIGHT COLUMN
 .content-column-content {
   padding-left: 20px;
   padding-right: 20px;
-  padding-bottom: 20px;
+  padding-bottom: 60px;
 }
 @media (min-width: 1200px) {
   .content-column-content {
@@ -408,7 +412,7 @@ SIDEBAR + RIGHT COLUMN
 }
 .content-column-content p,
 .content-column-content li {
-  color: #999999;
+  color: #555555;
 }
 .content-column-content ul li {
   list-style-type: none;
@@ -505,7 +509,7 @@ SERVICES / INTEGRATIONS
   letter-spacing: 0.1em;
   font-size: 18px;
   font-weight: 400;
-  color: #999999;
+  color: #555555;
   margin-bottom: 40px;
 }
 .services .heading {
@@ -526,7 +530,7 @@ SERVICES / INTEGRATIONS
   font-size: 14px;
   line-height: 1.5;
   margin-bottom: 60px;
-  color: #999999;
+  color: #555555;
 }
 /*
 =====================
@@ -574,7 +578,7 @@ SOCIAL LINKS
   margin-bottom: 20px;
 }
 p.social {
-  margin-top: 20px;
+  margin-top: 12px;
 }
 p.social a {
   margin: 0 10px 10px 0;
@@ -587,8 +591,8 @@ p.social a {
   font-size: 15px;
   text-align: center;
   vertical-align: bottom;
-  border: solid 1px #999999;
-  color: #999999;
+  border: solid 1px #555555;
+  color: #555555;
   -webkit-transition: all 0.2s ease-out;
   -moz-transition: all 0.2s ease-out;
   transition: all 0.2s ease-out;
@@ -604,10 +608,6 @@ p.social a {
 p.social a:hover {
   color: #379392;
   border-color: #379392;
-}
-p.social a i {
-  vertical-align: bottom;
-  line-height: 40px;
 }
 p.social.social--outline a {
   background: transparent;
@@ -652,14 +652,14 @@ COPYRIGHT
 =====================
 */
 .copyright {
-  color: #999999;
+  color: #555555;
   font-size: 13px;
 }
 .copyright p.credit {
   margin-bottom: 10px;
 }
 .copyright p.credit a {
-  color: #999999;
+  color: #225b5b;
 }
 @media (max-width: 991px) {
   .copyright p.credit {
@@ -703,7 +703,7 @@ ABOUT
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: #999999;
+  color: #555555;
   font-size: 12px;
 }
 .progress-bar-skill1 {
@@ -857,7 +857,7 @@ a:active {
   padding: 15px 20px 15px;
 }
 .box-masonry .box-masonry-text p {
-  color: #999999;
+  color: #555555;
   font-size: 14px;
 }
 .box-masonry .box-masonry-hover-text-header {
@@ -969,7 +969,7 @@ a:active {
   color: #555555;
 }
 .box-simple p {
-  color: #999999;
+  color: #555555;
 }
 .box-simple:hover .icon {
   -webkit-transform: scale(1.1, 1.1);
@@ -983,7 +983,7 @@ a:active {
 }
 .box-simple.box-white {
   padding: 20px;
-  border: dotted 1px #999999;
+  border: dotted 1px #555555;
 }
 .box-simple.box-white .icon {
   color: #555555;
@@ -992,7 +992,7 @@ a:active {
 }
 .box-simple.box-dark {
   padding: 20px;
-  border: dotted 1px #999999;
+  border: dotted 1px #555555;
   background: #555555;
   color: #fff;
 }
@@ -1170,7 +1170,7 @@ a:active {
   letter-spacing: 0.08em;
 }
 .box-image-text .content p {
-  color: #999999;
+  color: #555555;
 }
 .box-image-text.bg-visible .bg {
   opacity: 0.8;
@@ -1237,11 +1237,11 @@ STYLE SWITCHER FOR DEMO
   background-color: #cdcdcd;
 }
 .nav > li.disabled > a {
-  color: #999999;
+  color: #555555;
 }
 .nav > li.disabled > a:hover,
 .nav > li.disabled > a:focus {
-  color: #999999;
+  color: #555555;
 }
 .nav .open > a,
 .nav .open > a:hover,
@@ -1577,7 +1577,7 @@ STYLE SWITCHER FOR DEMO
 /* modal */
 .modal-content {
   background-color: #ffffff;
-  border: 1px solid #999999;
+  border: 1px solid #555555;
   border: 1px solid rgba(0, 0, 0, 0.2);
   border-radius: 0;
 }
@@ -1646,7 +1646,7 @@ hr {
   color: #cccccc;
 }
 .breadcrumb > .active {
-  color: #999999;
+  color: #555555;
 }
 .breadcrumb a {
   color: #379392;
@@ -1807,14 +1807,14 @@ label {
   box-shadow: none;
 }
 .form-control::-moz-placeholder {
-  color: #999999;
+  color: #555555;
   opacity: 1;
 }
 .form-control:-ms-input-placeholder {
-  color: #999999;
+  color: #555555;
 }
 .form-control::-webkit-input-placeholder {
-  color: #999999;
+  color: #555555;
 }
 .form-control:focus {
   border-color: #379392;
@@ -1855,7 +1855,7 @@ label {
 .pager .disabled > a:hover,
 .pager .disabled > a:focus,
 .pager .disabled > span {
-  color: #999999;
+  color: #555555;
   background-color: #ffffff;
   border-color: #ddd;
 }
@@ -1910,7 +1910,7 @@ label {
 .pagination > .disabled > a,
 .pagination > .disabled > a:hover,
 .pagination > .disabled > a:focus {
-  color: #999999;
+  color: #555555;
   background-color: #ffffff;
   border-color: #dddddd;
 }
@@ -1952,6 +1952,8 @@ h6,
   font-weight: 700;
   line-height: 1.2;
   color: #000000;
+  margin-top: 8px;
+  margin-bottom: 8px;
 }
 h1,
 .h1 {
@@ -1987,8 +1989,8 @@ h2,
 .h2,
 h3,
 .h3 {
-  margin-top: 0;
-  margin-bottom: 24px;
+  margin-top: 8px;
+  margin-bottom: 8px;
 }
 p {
   margin: 0 0 24px;
@@ -2026,10 +2028,10 @@ a.bg-primary:hover {
 }
 abbr[title],
 abbr[data-original-title] {
-  border-bottom: 1px dotted #999999;
+  border-bottom: 1px dotted #555555;
 }
 blockquote {
-  padding: 12px 24px;
+  padding: 2px 18px;
   margin: 0 0 24px;
   font-size: 16px;
   border-left: 5px solid #379392;
@@ -2040,7 +2042,7 @@ blockquote .small {
   display: block;
   font-size: 80%;
   line-height: 1.55;
-  color: #999999;
+  color: #555555;
 }
 blockquote footer:before,
 blockquote small:before,
