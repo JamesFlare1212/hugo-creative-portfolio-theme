@@ -1,0 +1,11 @@
+{{- $url := urls.Parse .url -}}
+{{- $page := false -}}
+{{- if and $url.Path (not (or $url.IsAbs $url.Host .external)) -}}
+  {{- $path := strings.TrimPrefix (relURL "") $url.Path -}}
+  {{- $page = site.GetPage (printf "/%s" (strings.TrimPrefix "/" $path)) -}}
+  {{- if not $page -}}
+    {{- $published := relURL (strings.TrimPrefix "/" $path) -}}
+    {{- range first 1 (where site.Pages "RelPermalink" $published) }}{{ $page = . }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $page -}}

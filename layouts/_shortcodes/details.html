@@ -1,0 +1,4 @@
+<details>
+  <summary>{{ or (.Get "summary") (.Get 0) | .Page.RenderString }}</summary>
+  {{ .Page.RenderString (dict "display" "block") .Inner }}
+</details>

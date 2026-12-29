@@ -1,0 +1,18 @@
+{{ $optimize := .Param "optimizeRawMedia" }}
+<article class="work{{ if $optimize }} optimized-media{{ end }}">
+  <h1>{{ .Title }}</h1>
+  {{ $content := partial "media/content.html" . }}
+  {{ $content | safeHTML }}
+  {{ if and .IsPage (not (.HasShortcode "comments")) }}
+    {{ partial "comments.html" . }}
+  {{ end }}
+  {{ if strings.Contains $content " data-lightbox>" }}
+    {{ partial "lightbox.html" . }}
+  {{ end }}
+  {{ if and $optimize (strings.Contains $content `data-pdf-preview`) }}{{ partial "script.html" "pdf" }}{{ end }}
+  {{ if strings.Contains $content `<figure class="diagram" data-pele>` }}
+    {{ $license := resources.Get "lib/pele/LICENSE" | resources.Copy "js/pele-LICENSE.txt" }}
+    {{ $license.Publish }}
+    {{ partial "script.html" "diagrams" }}
+  {{ end }}
+</article>

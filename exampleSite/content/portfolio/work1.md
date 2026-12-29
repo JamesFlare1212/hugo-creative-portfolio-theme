@@ -1,31 +1,37 @@
 +++
-showonlyimage = true
-draft = false
+title = "Paper studies"
 image = "img/portfolio/a4-paper.jpg"
 date = "2016-11-05T18:25:22+05:30"
-title = "Name of the work 1"
 weight = 0
+description = "A stationery study in scale and proportion, from first sketch to final print."
 +++
 
-Even the all-powerful Pointing has no control about the blind texts it is an almost unorthographic life. One day however a small line of blind text by the name of Lorem Ipsum decided to leave for the far World of Grammar.
-<!--more-->
+A letterhead and a business card share the same visual language. The difference in scale changes how much space each element needs.
 
-Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. Separated they live in Bookmarksgrove right at the coast of the Semantics, a large language ocean.
+{{< gallery >}}
+  {{< figure src="img/portfolio/a4-paper.jpg" caption="Letterhead" >}}
+  {{< figure src="img/portfolio/business-card.jpg" caption="Business card" >}}
+{{< /gallery >}}
+{{< load-photoswipe >}}
 
-A small river named Duden flows by their place and supplies it with the necessary regelialia. It is a paradisematic country, in which roasted parts of sentences fly into your mouth.
+## Print process
 
-1. Lorem ipsum dolor sit amet, consectetuer adipiscing elit.
-2. Aliquam tincidunt mauris eu risus.
+```mermaid
+flowchart LR
+  A[Sketch] --> B[Typeset] --> C[Print proof]
+  C --> D{Approved?}
+  D -->|Yes| E[Press]
+  D -->|No| B
+```
 
-> The Big Oxmox advised her not to do so, because there were thousands of bad Commas, wild Question Marks and devious Semikoli, but the Little Blind Text didn't listen. She packed her seven versalia, put her initial into the belt and made herself on the way.
+{{< details "Proofing notes" >}}
+Check the type at **actual size** before signing off on the proof.
+{{< /details >}}
 
-## Header Level 2
+{{< mermaid >}}
+sequenceDiagram
+  Designer->>Printer: Send artwork
+  Printer-->>Designer: Return proof
+{{< /mermaid >}}
 
-Even the all-powerful Pointing has no control about the blind texts it is an almost unorthographic life One day however a small line of blind text by the name of Lorem Ipsum decided to leave for the far World of Grammar.
-
-The Big Oxmox advised her not to do so, because there were thousands of bad Commas, wild Question Marks and devious Semikoli, but the Little Blind Text didn't listen. She packed her seven versalia, put her initial into the belt and made herself on the way.
-
-* Lorem ipsum dolor sit amet, consectetuer adipiscing elit.
-* Aliquam tincidunt mauris eu risus.
-
-When she reached the first hills of the Italic Mountains, she had a last view back on the skyline of her hometown Bookmarksgrove, the headline of Alphabet Village and the subline of her own road, the Line Lane. Pityful a rethoric question ran over her cheek, then  
+{{< comments >}}

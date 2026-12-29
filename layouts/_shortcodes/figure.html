@@ -1,0 +1,6 @@
+{{- $src := .Get "src" -}}
+{{- if not $src -}}
+  {{- $link := .Get "link" -}}
+  {{- $src = printf "%s%s%s" (strings.TrimSuffix (path.Ext $link) $link) (.Get "thumb" | default "") (path.Ext $link) -}}
+{{- end -}}
+{{- partial "media/figure.html" (merge .Params (dict "page" .Page "src" $src)) -}}

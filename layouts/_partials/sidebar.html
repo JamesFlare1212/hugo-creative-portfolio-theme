@@ -1,0 +1,41 @@
+{{ $home := partial "home-page.html" . }}
+<header class="sidebar">
+  <div class="masthead">
+    <a class="brand" href="{{ $home.RelPermalink }}">
+      <svg viewBox="0 0 44 24" width="44" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.4">
+        <path d="M2 9Q7 1 12 6T22 6T32 6T42 6M2 18Q7 10 12 15T22 15T32 15T42 15"/>
+      </svg>
+      {{ site.Title }}
+    </a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="navigation">
+      Menu <svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M1 6h18M1 14h18"/></svg>
+    </button>
+  </div>
+  <div id="navigation">
+    <div class="intro">{{ range site.Params.sidebarabout }}<p>{{ . | safeHTML }}</p>{{ end }}</div>
+    <nav aria-label="Main">
+      {{ range site.Params.navlinks }}
+        {{ $page := partial "nav-page.html" . }}
+        {{ $url := urls.Parse .url }}
+        {{ if or $page $url.IsAbs $url.Host (strings.HasPrefix .url "#") .external }}
+          {{ $href := .url }}
+          {{ if $page }}
+            {{ $href = $page.RelPermalink }}
+            {{ with $url.RawQuery }}{{ $href = printf "%s?%s" $href . }}{{ end }}
+            {{ with $url.Fragment }}{{ $href = printf "%s#%s" $href . }}{{ end }}
+          {{ else if and .external (not (or $url.IsAbs $url.Host (strings.HasPrefix .url "#"))) }}
+            {{ $href = relURL (strings.TrimPrefix "/" .url) }}
+          {{ end }}
+          <a href="{{ $href }}"{{ if and $page (or ($page.Eq $) (and $.IsHome ($page.Eq $home))) }} aria-current="page"{{ end }}>{{ .name }}</a>
+        {{ end }}
+      {{ else }}
+        {{ range site.Sections }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}
+      {{ end }}
+    </nav>
+    {{ partial "social.html" . }}
+    <footer>
+      {{ with site.Params.copyright }}<div>{{ . | safeHTML }}</div>{{ end }}
+      {{ partial "attribution.html" . }}
+    </footer>
+  </div>
+</header>

@@ -1,4 +1,7 @@
 .DS_Store
 themes/
 public/
-.idea/*
+.idea/
+.hugo_build.lock
+**/resources/_gen/
+exampleSite/assets/jsconfig.json

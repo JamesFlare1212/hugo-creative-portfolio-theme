@@ -1,0 +1,19 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ if not .IsHome }}{{ .Title }} - {{ end }}{{ site.Title }}</title>
+{{ with or .Description site.Params.description }}<meta name="description" content="{{ . }}">{{ end }}
+<link rel="canonical" href="{{ if .IsHome }}{{ (partial "home-page.html" .).Permalink }}{{ else }}{{ .Permalink }}{{ end }}">
+{{ with .OutputFormats.Get "RSS" }}<link rel="alternate" href="{{ .RelPermalink }}" type="{{ .MediaType.Type }}" title="{{ site.Title }}">{{ end }}
+{{ if fileExists "static/img/favicon.png" }}<link rel="icon" href="{{ "img/favicon.png" | relURL }}">{{ end }}
+{{ $styles := slice (resources.Get "css/portfolio.css") }}
+{{ with resources.Get "css/custom.css" }}{{ $styles = $styles | append . }}{{ end }}
+{{ with $styles | resources.Concat "css/theme.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}">
+{{ end }}
+{{ if fileExists "static/css/custom.css" }}<link rel="stylesheet" href="{{ "css/custom.css" | relURL }}">{{ end }}
+{{ if hugo.IsProduction }}
+  {{ template "_internal/google_analytics.html" . }}
+  {{ with site.Params.analytics.umami }}{{ if and .src .websiteid (ne .enable false) }}<script defer src="{{ .src }}" data-website-id="{{ .websiteid }}"></script>{{ end }}{{ end }}
+  {{ with site.Params.analytics.matomo }}{{ if and .url .id (ne .enable false) }}{{ partial "matomo.html" . }}{{ end }}{{ end }}
+{{ end }}
+{{ partial "head-extra.html" . }}

@@ -1,0 +1,16 @@
+{{- $html := .Content | string -}}
+{{- if or (.HasShortcode "gallery") (.HasShortcode "figure") -}}
+  {{- $html = replaceRE `(?s)<p>((?:<div class="gallery">.*?</div>|<figure class="work-figure[^"]*"[^>]*>.*?</figure>)\s*)</p>` "$1" $html -}}
+{{- end -}}
+{{- if not (.Param "optimizeRawMedia") -}}
+  {{- return $html -}}
+{{- end -}}
+{{- $html = replaceRE `(<(?:video|audio) controls[^>]*) preload="metadata"` `$1 preload="none"` $html -}}
+{{- $html = replaceRE `<(video|audio) controls>` `<$1 controls preload="none">` $html -}}
+{{- $html = replaceRE `<object data="([^"]+\.pdf)" type="application/pdf"[^>]*>\s*</object>` `<a class="pdf" data-pdf-preview href="$1">View PDF</a>` $html -}}
+{{- $html = replaceRE `<embed src="([^"]+\.pdf)" type="application/pdf"[^>]*>` `<a class="pdf" data-pdf-preview href="$1">View PDF</a>` $html -}}
+{{- range findRESubmatch `<img src="([^"]+)" width="(\d+)" alt="([^"]*)">` $html -}}
+  {{- $image := partial "media/image.html" (dict "page" $ "src" (index . 1) "alt" (htmlUnescape (index . 3)) "inlineWidth" (index . 2)) -}}
+  {{- $html = replace $html (index . 0) (string $image) -}}
+{{- end -}}
+{{- return $html -}}

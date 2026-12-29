@@ -1,0 +1,25 @@
+{{- $media := partial "media/resolve.html" . -}}
+{{- $image := $media.resource -}}
+{{- $info := dict "src" $media.src -}}
+{{- $cover := or .cover false -}}
+{{- if and $image (in (slice "jpeg" "png" "webp" "avif" "tiff" "bmp") $image.MediaType.SubType) -}}
+  {{- $result := try (partialCached "media/variants.html" (merge $media (dict "cover" $cover)) $media.src $cover) -}}
+  {{- if $result.Err -}}
+    {{- warnf "Unable to process %s: %s" $media.src $result.Err -}}
+  {{- else -}}
+    {{- $info = $result.Value -}}
+  {{- end -}}
+{{- else if and (not (urls.Parse .src).IsAbs) (fileExists (path.Join "static" .src)) -}}
+  {{- with (try (images.Config (path.Join "static" .src))).Value -}}
+    {{- $info = merge $info (dict "width" .Width "height" .Height) -}}
+  {{- end -}}
+{{- end -}}
+{{- $sizes := "(max-width: 55rem) 90vw, min(70vw, 62rem)" -}}
+{{- if $cover }}{{ $sizes = "(max-width: 37.49rem) 90vw, (max-width: 55rem) 44vw, (max-width: 71rem) 33vw, (max-width: 89rem) 23vw, 18vw" }}{{ end -}}
+<img src="{{ $info.src }}" alt="{{ .alt }}"
+  {{- with .inlineWidth }} style="width:{{ . }}px"{{ end }}
+  {{- with .title }} title="{{ . }}"{{ end }}
+  {{- if $info.width }} width="{{ $info.width }}" height="{{ $info.height }}"
+  {{- else }}{{ with findRESubmatch `^(\d+)x(\d+)$` (.size | default "") }} width="{{ index . 0 1 }}" height="{{ index . 0 2 }}"{{ end }}{{ end }}
+  {{- with $info.set }} srcset="{{ delimit . ", " }}" sizes="{{ if not $.priority }}auto, {{ end }}{{ $sizes }}"{{ end }}
+  {{- if .priority }} fetchpriority="high"{{ else }} loading="lazy" decoding="async"{{ end }}>

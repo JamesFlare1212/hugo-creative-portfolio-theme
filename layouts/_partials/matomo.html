@@ -1,0 +1,8 @@
+<script>
+  const queue = window._paq = window._paq || [];
+  {{ with .domain }}
+    queue.push(["setCookieDomain", {{ . }}], ["setDomains", [{{ . }}]]);
+  {{ end }}
+  queue.push(["setTrackerUrl", {{ printf "%s/matomo.php" .url }}], ["setSiteId", {{ .id }}], ["trackPageView"], ["enableLinkTracking"]);
+</script>
+<script async src="{{ .url }}/matomo.js" {{ with .hash }}integrity="{{ . }}" crossorigin="anonymous"{{ end }}></script>

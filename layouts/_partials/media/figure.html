@@ -1,0 +1,15 @@
+{{- $caption := trim (default "" .caption) " \t\r\n" -}}
+{{- $target := partial "media/resolve.html" (dict "page" .page "src" (or .link .src)) -}}
+{{- $alt := or .alt $caption .title (printf "%s — %s" .page.Title (path.BaseName .src | humanize)) -}}
+<figure class="work-figure{{ with .class }} {{ . }}{{ end }}"{{ with .width }} style="max-width:{{ . }}{{ if findRE `^[0-9]+$` (string .) }}px{{ end }}"{{ end }}>
+  <a href="{{ $target.src }}" aria-label="{{ $alt }}" data-lightbox>
+    {{ partial "media/image.html" (dict "page" .page "src" .src "alt" $alt "size" .size) }}
+  </a>
+  {{- if or .title $caption .attr }}
+  <figcaption>
+    {{ with .title }}<strong>{{ . }}</strong>{{ end }}
+    {{ $caption }}
+    {{ with .attr }}{{ if $.attrlink }}<a href="{{ $.attrlink }}">{{ . }}</a>{{ else }}{{ . }}{{ end }}{{ end }}
+  </figcaption>
+  {{- end }}
+</figure>

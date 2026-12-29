@@ -1,0 +1,13 @@
+{{- if ne .Params.comments false -}}
+  {{- $config := site.Params.artalk -}}
+  {{- if and $config.enable $config.server $config.site -}}
+    <section class="comments" aria-label="Comments" data-site="{{ $config.site }}" data-server="{{ strings.TrimSuffix "/" $config.server }}" data-key="{{ .Params.artalkpagekey }}">
+      <div id="artalk"></div>
+      <button type="button" hidden>Retry loading comments</button>
+      <noscript>Enable JavaScript to read and post comments.</noscript>
+    </section>
+    {{ partial "script.html" "comments" }}
+  {{- else if site.Config.Services.Disqus.Shortname -}}
+    {{ template "_internal/disqus.html" . }}
+  {{- end -}}
+{{- end -}}

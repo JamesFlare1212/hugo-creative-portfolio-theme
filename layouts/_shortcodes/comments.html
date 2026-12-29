@@ -1,0 +1,4 @@
+{{- if not (.Page.Store.Get "commentsRendered") -}}
+  {{- .Page.Store.Set "commentsRendered" true -}}
+  {{- partial "comments.html" .Page -}}
+{{- end -}}

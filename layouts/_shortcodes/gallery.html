@@ -1,0 +1,17 @@
+<div class="gallery">
+  {{- with .Get "dir" -}}
+    {{- $dir := . -}}
+    {{- $files := readDir (path.Join "static" $dir) -}}
+    {{- $suffix := $.Get "thumb" | default "-thumb" -}}
+    {{- range $files -}}
+      {{- $base := path.BaseName .Name -}}
+      {{- if and (not .IsDir) (findRE `(?i)\.(avif|gif|jpe?g|png|webp|bmp|tiff|jxl)$` .Name) (not (strings.HasSuffix $base $suffix)) -}}
+        {{- $thumb := print $base $suffix (path.Ext .Name) -}}
+        {{- $src := cond (gt (len (where $files "Name" $thumb)) 0) $thumb .Name -}}
+        {{- partial "media/figure.html" (dict "page" $.Page "src" (path.Join $dir $src) "link" (path.Join $dir .Name) "caption" (humanize $base)) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- else -}}
+    {{ .Inner }}
+  {{- end -}}
+</div>

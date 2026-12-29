@@ -1,0 +1,22 @@
+{{ with site.Params.social }}
+<div class="social">
+  {{ range $service, $url := . }}
+    {{ if $url }}
+    {{ $name := humanize $service }}
+    <a href="{{ cond (eq $service "email") (printf "mailto:%s" $url) $url }}" rel="me" aria-label="{{ $name }}" title="{{ $name }}">
+      {{ if in (slice "email" "instagram" "linkedin") $service }}
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        {{ if eq $service "email" }}
+          <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/>
+        {{ else if eq $service "instagram" }}
+          <rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.5"/><circle cx="18" cy="6" r=".5"/>
+        {{ else }}
+          <path fill="currentColor" stroke="none" d="M3 8h4v13H3zM5 2a2.3 2.3 0 1 1 0 4.6A2.3 2.3 0 1 1 5 2M10 8h3.7v1.8C16 6 22 7 22 13v8h-4v-7q0-3-2-3t-2 3v7h-4z"/>
+        {{ end }}
+      </svg>
+      {{ else }}{{ $name }}{{ end }}
+    </a>
+    {{ end }}
+  {{ end }}
+</div>
+{{ end }}

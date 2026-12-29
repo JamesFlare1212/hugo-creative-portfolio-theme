@@ -1,0 +1,21 @@
+{{- $src := .src -}}
+{{- $resource := false -}}
+{{- $url := urls.Parse $src -}}
+{{- if not (or $url.IsAbs $url.Host) -}}
+  {{- $path := strings.TrimPrefix "/" (strings.TrimPrefix (relURL "") $url.Path) -}}
+  {{- $resource = .page.Resources.Get $path -}}
+  {{- if not $resource -}}
+    {{- $index := partialCached "media/index.html" .page.Site .page.Site.Language.Lang -}}
+    {{- $resource = or ($index.Get (relURL $path)) ($index.Get (path.Join .page.RelPermalink $path)) (resources.Get $path) -}}
+  {{- end -}}
+  {{- if $resource -}}
+    {{- $src = $resource.RelPermalink -}}
+  {{- else if or (strings.HasPrefix $src "/") (fileExists (path.Join "static" $path)) -}}
+    {{- $src = relURL $path -}}
+  {{- end -}}
+  {{- if ne $src .src -}}
+    {{- with $url.RawQuery }}{{ $src = printf "%s?%s" $src . }}{{ end -}}
+    {{- with $url.Fragment }}{{ $src = printf "%s#%s" $src . }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- return dict "src" $src "resource" $resource -}}

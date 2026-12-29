@@ -1,0 +1,21 @@
+{{- $image := .resource -}}
+{{- $width := $image.Width -}}
+{{- $height := $image.Height -}}
+{{- $src := .src -}}
+{{- $set := slice -}}
+{{- $widths := cond .cover (slice 400 720 960) (slice 400 720 1080 1600) -}}
+{{- $preview := printf "previews/%s.webp" (strings.TrimPrefix (relURL "") $image.RelPermalink) -}}
+{{- with resources.Get $preview }}{{ $image = . }}{{ end -}}
+{{- range $widths -}}
+  {{- $w := math.Min . $image.Width | int -}}
+  {{- $result := try ($image.Resize (printf "%dx webp q76" $w)) -}}
+  {{- if $result.Err -}}
+    {{- warnf "Cannot resize %s. Using available image. Supply assets/%s to override. %s" $.src $preview $result.Err -}}
+    {{- break -}}
+  {{- end -}}
+  {{- $candidate := $result.Value -}}
+  {{- $set = $set | append (printf "%s %dw" $candidate.RelPermalink $candidate.Width) -}}
+  {{- if le (len $set) 2 }}{{ $src = $candidate.RelPermalink }}{{ end -}}
+  {{- if eq $w $image.Width }}{{ break }}{{ end -}}
+{{- end -}}
+{{- return dict "width" $width "height" $height "src" $src "set" $set -}}

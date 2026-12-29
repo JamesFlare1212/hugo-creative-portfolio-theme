@@ -1,0 +1,10 @@
+{{- $home := site.Home -}}
+{{- if not (strings.TrimSpace $home.RawContent) -}}
+  {{- range site.Params.navlinks -}}
+    {{- if .home -}}
+      {{- with partial "nav-page.html" . }}{{ $home = . }}{{ end -}}
+      {{- break -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $home -}}

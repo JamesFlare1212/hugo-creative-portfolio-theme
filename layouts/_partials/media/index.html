@@ -1,0 +1,7 @@
+{{- $index := newScratch -}}
+{{- range .Pages -}}
+  {{- range .Resources.ByType "image" -}}
+    {{- $index.Set .RelPermalink . -}}
+  {{- end -}}
+{{- end -}}
+{{- return $index -}}

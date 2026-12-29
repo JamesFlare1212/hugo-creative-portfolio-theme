@@ -1,104 +1,82 @@
-# Creative portfolio theme for hugo
+# Creative Portfolio v2
 
-[![Build Status](https://travis-ci.org/kishaningithub/hugo-creative-portfolio-theme.svg?branch=master)](https://travis-ci.org/kishaningithub/hugo-creative-portfolio-theme)
-[![Join the chat at https://gitter.im/hugo-creative-portfolio-theme/Lobby](https://badges.gitter.im/hugo-creative-portfolio-theme/Lobby.svg)](https://gitter.im/hugo-creative-portfolio-theme/Lobby?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge)
-[![Buy me a coffee](https://img.shields.io/badge/☕-Buy%20me%20a%20coffee-blue.svg)](https://www.paypal.me/kishansh/5)
+A Hugo theme for artwork, process journals and writing. The example uses the Sea palette. Projects follow Hugo's page order, with a responsive grid and a sidebar that becomes a menu on small screens.
 
-Creative portfolio is a clean and elegant template mainly made for designers and creatives but can be easily transformed into a generic website.
+![Example portfolio](images/screenshot.png)
 
-This Hugo theme was ported from [Bootstrapious](https://bootstrapious.com/p/creative-portfolio) for training and fun. It has a very nice landing page, a comments system by Disqus, contact forms by Formspree and Google Analytics.
+## Quick start
 
-![screenshot](https://raw.githubusercontent.com/kishaningithub/hugo-creative-portfolio-theme/master/images/screenshot.png)
+Use Hugo Extended **0.166.0**, the version pinned in [CI](.github/workflows/example.yml). Run the included example directly from the checkout.
 
-## Installation
-
-Go to the directory where you have your Hugo site and run:
-
-```bash
-mkdir themes
-cd themes
-git clone https://github.com/kishaningithub/hugo-creative-portfolio-theme.git
-rm -rf hugo-creative-portfolio-theme/.git
+```sh
+hugo server --source exampleSite
 ```
 
-For more information read the official [setup guide](https://gohugo.io/overview/installing/) of Hugo.
+For an existing site, place this checkout at `themes/hugo-creative-portfolio-theme` and set `theme = "hugo-creative-portfolio-theme"` in `hugo.toml`. If copying the [example configuration](exampleSite/hugo.toml), remove its checkout-only `themesDir` and replace `theme = "."` with your installed theme name. Hugo Pipes builds the CSS and JavaScript. No Node installation or CDN is required for a normal build.
 
-## Configuration
+Read the [upgrade and verification guide](docs/v2.md) before switching an existing installation.
 
-After installing the Creative portfolio theme successfully, i recommend you to take a look at the [exampleSite](https://github.com/kishaningithub/hugo-creative-portfolio-theme/tree/master/exampleSite) directory. You will find a working Hugo site configured with the Creative portfolio theme that you can use as a starting point for your site.
+## Site settings
 
-First, let's take a look at the [config.toml](https://github.com/kishaningithub/hugo-creative-portfolio-theme/tree/master/exampleSite/config.toml). It will be useful to learn how to customize your site. Feel free to play around with the settings.
+- Set `locale`, `title` and `baseURL` at the top level. Set `description`, `copyright`, `sidebarAbout` and `style` under `[params]`. Styles include `sea`, `blue`, `green`, `pink`, `default`, `red` and `violet`.
+- Give each `[[params.navlinks]]` entry a name and URL. Set `home = true` on one internal collection to use it as the homepage. A custom body in `content/_index.md` takes precedence. Without either, the homepage lists all regular pages. Missing internal pages are omitted. Use `external = true` for a local URL outside Hugo's content tree.
+- Set profile URLs and an email address under `[params.social]`. Use `params.formAction` for a contact form endpoint. The legacy `params.email` Formspree setting is also accepted. Leave both unset for a contact page with no form.
+- Put a favicon at `static/img/favicon.png`. Add CSS at `assets/css/custom.css` to include it in the fingerprinted stylesheet. A legacy `static/css/custom.css` is linked separately. Add site-only head elements in `layouts/_partials/head-extra.html`.
+- Production analytics support Hugo's `services.googleAnalytics.id`, `params.analytics.matomo` (`url`, `id`, optional `domain` and `hash`), and `params.analytics.umami` (`src` and `websiteID`). Keep tracking identifiers in the site's configuration.
 
-### Style
+## Projects and media
 
-You can change the color of the theme by modifying the following key.
+Use page bundles such as `content/portfolio/poster/index.md`. Keep existing slugs, weights, dates and paths. Set `image` to a bundle filename or site-relative asset path. Omit it for writing. Cards use `description` or the Hugo summary. Set `showonlyimage = true` to reveal the text on hover or keyboard focus on devices with hover.
+
+Use assets or page resources for responsive images. The theme also resolves other bundles by published URL. External images are never fetched at build time. Files under `static/` are served directly. For external images, pass the intrinsic size as `size="1200x800"` on a figure. Supply meaningful alternative text.
+
+```md
+{{< gallery >}}
+  {{< figure src="sketch.avif" alt="Pencil study of an arch" caption="First study" >}}
+  {{< figure src="proof.webp" alt="Two-colour print" caption="Proof" >}}
+{{< /gallery >}}
+
+{{< details "Materials" >}}
+Ink on **cotton paper**.
+{{< /details >}}
+```
+
+An optional `link` on a figure selects the full-size image. `gallery dir="photos"` reads a static directory. Legacy `load-photoswipe` and `load-photoswipe-theme` calls can stay in the source. Figures link to originals even with JavaScript disabled.
+
+For trusted content that embeds native video, audio, PDFs or inline HTML, retain `markup.goldmark.renderer.unsafe = true` in the site config. Raw media markup stays intact by default. For legacy posts, [opt in to raw media optimization](docs/v2.md#legacy-html-media) with `params.optimizeRawMedia = true` or set `optimizeRawMedia` on individual pages.
+
+## Artalk
 
 ```toml
-style = "default"
+[params.artalk]
+  enable = true
+  server = "https://comments.example.org"
+  site = "Portfolio"
 ```
 
-Available options are: `default` (pink), `blue`, `green`, `pink`, `red`, `sea`, `violet`.
+The server must provide the Artalk API and `/dist/Artalk.js` and `/dist/Artalk.css`. The integration was tested with Artalk 2.11.0. Configure allowed origins on the server. The client loads when the comments section approaches the viewport.
 
-### More style customizations?
+Regular pages get a comments section automatically. Use `{{< comments >}}` to place it explicitly. Set `comments = false` in front matter to disable it, including the shortcode. The default page key is `location.pathname`, including any base path and trailing slash. Use `artalkPageKey` in front matter to retain a historical key after a move. Preserve the original Artalk site name. Hugo's `services.disqus.shortname` remains an optional fallback when Artalk is unconfigured.
 
-Create `css/custom.css` in your `<<base dir>>/static` folder and add all your custom styling.
+## Mermaid syntax with Pele
 
-### Comments
+Use a fenced block or the shortcode. Both render with [Obsidian Pele](https://github.com/obsidianmd/pele). Source remains readable without scripts and when Pele rejects a diagram. See [Paper studies](exampleSite/content/portfolio/work1.md) for a page with both forms.
 
-The optional comments system is powered by [Disqus](https://disqus.com). If you want to enable comments, create an account in Disqus and write down your shortname.
-
-```toml
-disqusShortname = "your-disqus-short-name"
+````md
+```mermaid
+flowchart LR
+  Sketch --> Proof --> Print
 ```
 
-You can disable the comments system by leaving the `disqusShortname` empty.
+{{< mermaid >}}
+sequenceDiagram
+  Studio->>Printer: Artwork
+  Printer-->>Studio: Proof
+{{< /mermaid >}}
+````
 
-### Google Analytics
+The checked-in browser module is the unmodified `dist/pele.js` from npm package `pele@1.13.0`. It has no runtime dependencies. Update it and [its license](assets/lib/pele/LICENSE) together. Hugo bundles it only on pages with diagrams and publishes the accompanying notice at `js/pele-LICENSE.txt`.
 
-You can optionally enable Google Analytics. Type your tracking code in the ``.
+## Credits
 
-```toml
-googleAnalytics = "UA-XXXXX-X"
-```
-
-Leave the `googleAnalytics` key empty to disable it.
-
-### Make the contact form working
-
-Since this page will be static, you can use [formspree.io](//formspree.io/) as proxy to send the actual email. Each month, visitors can send you up to one thousand emails without incurring extra charges. Begin the setup by following the steps below:
-
-1. Enter your email address under 'email' in the [`config.toml`](https://github.com/kishaningithub/hugo-creative-portfolio-theme/tree/master/exampleSite/config.toml)
-2. Upload the generated site to your server
-3. Send a dummy email yourself to confirm your account
-4. Click the confirm link in the email from [formspree.io](//formspree.io/)
-5. You're done. Happy mailing!
-
-### Nearly finished
-
-In order to see your site in action, run Hugo's built-in local server.
-
-```bash
-hugo server
-```
-
-Now enter [`localhost:1313`](http://localhost:1313) in the address bar of your browser.
-
-## Deployment
-
-- [Deploying to Amazon S3](https://github.com/kishaningithub/hugo-creative-portfolio-theme/wiki/Deploying-to-Amazon-S3)
-
-## Base theme version (From bootstrapious)
-
-- 1.0
-
-## Contributing
-
-Have you found a bug or got an idea for a new feature? Feel free to use the [issue tracker](https://github.com/kishaningithub/hugo-creative-portfolio-theme/issues) to let me know. Or make directly a [pull request](https://github.com/kishaningithub/hugo-creative-portfolio-theme/pulls).
-
-## License
-
-This port is released under the MIT License. Check the [original theme license](https://bootstrapious.com/p/creative-portfolio) for additional licensing information.
-
-## Thanks
-
-Thanks to [Steve Francia](https://github.com/spf13) for creating Hugo and the awesome community around the project. And also thanks to [Bootstrapious](http://bootstrapious.com/) for creating this awesome theme.
+Based on [Creative Portfolio by Bootstrapious](https://bootstrapious.com/p/creative-portfolio), ported to Hugo by [Kishan B](https://github.com/kishaningithub/hugo-creative-portfolio-theme). Keep the original footer attribution and the [MIT notice](LICENSE). Pele is MIT licensed and its Lucide reset icon carries an ISC notice.

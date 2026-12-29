@@ -1,0 +1,35 @@
+name: Example site
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Hugo Extended
+        run: |
+          curl -fsSL --retry 3 https://github.com/gohugoio/hugo/releases/download/v0.166.0/hugo_extended_0.166.0_linux-amd64.tar.gz -o hugo.tar.gz
+          echo '0e39b901e3f919f1daae05c8ff64f0c14c8a348ef46886d63f8e6d1bb2653885  hugo.tar.gz' | sha256sum -c -
+          tar -xzf hugo.tar.gz hugo
+      - name: Build the checked-out theme
+        run: |
+          ./hugo --source exampleSite --panicOnWarning --baseURL https://example.org/studio/
+          grep -q 'href="/studio/about/"' exampleSite/public/index.html
+          grep -q 'src="/studio/img/portfolio/' exampleSite/public/portfolio/index.html
+          test -s exampleSite/public/portfolio/index.xml
+          test "$(grep -c 'data-pele' exampleSite/public/portfolio/work1/index.html)" -eq 2
+          grep -q "/js/diagrams\." exampleSite/public/portfolio/work1/index.html
+          grep -q 'srcset=' exampleSite/public/portfolio/index.html
+          ! grep -Eq 'diagrams\.|comments\.|lightbox\.' exampleSite/public/portfolio/index.html
+      - name: Check Artalk placement and page opt-out
+        env:
+          HUGO_PARAMS_ARTALK_ENABLE: "true"
+        run: |
+          ./hugo --source exampleSite --panicOnWarning
+          test "$(grep -c 'id="artalk"' exampleSite/public/portfolio/work1/index.html)" -eq 1
+          test "$(grep -c 'id="artalk"' exampleSite/public/portfolio/work2/index.html)" -eq 1
+          ! grep -Eq 'id="artalk"|/js/comments\.' exampleSite/public/portfolio/work4/index.html

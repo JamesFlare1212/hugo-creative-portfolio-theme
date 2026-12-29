@@ -1,0 +1,34 @@
+baseURL = "https://example.org/"
+title = "Creative portfolio"
+themesDir = ".."
+theme = "."
+locale = "en-US"
+disableKinds = ["taxonomy", "term"]
+
+[params]
+  style = "sea"
+  description = "Selected projects in illustration, print and identity design."
+  copyright = "© Your name"
+  sidebarAbout = [
+    "I am an illustrator and graphic designer working across print and digital media.",
+    "Originally from Toronto, currently based in London."
+  ]
+
+  [[params.navlinks]]
+    name = "Work"
+    url = "portfolio/"
+    home = true
+  [[params.navlinks]]
+    name = "About"
+    url = "/about/"
+  [[params.navlinks]]
+    name = "Get in touch"
+    url = "contact/"
+
+  [params.social]
+    email = "studio@example.org"
+
+  [params.artalk]
+    enable = false
+    site = "Portfolio"
+    server = "https://comments.example.org"
