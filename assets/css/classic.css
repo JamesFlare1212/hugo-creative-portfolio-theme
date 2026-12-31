@@ -41,19 +41,17 @@ p { margin-block: 8px; color: var(--muted) }
 .brand:hover, .drawer-brand:hover { text-decoration: underline dotted var(--accent) 1px }
 .drawer-brand { display: none }
 .intro { font-size: .875rem }
-.sidebar nav { margin: 8px 0 12px; padding-inline-start: 25.6px }
+.sidebar nav { margin-block: 1rem }
 .sidebar nav a {
-  display: block;
-  position: relative;
-  width: fit-content;
+  display: flex;
+  align-items: center;
+  gap: .75em;
+  min-height: 2.25rem;
   color: var(--muted);
-  padding-bottom: 5px;
 }
+.sidebar nav a::before { flex: none }
 .sidebar nav a::before, .work ul > li:not(.comments *)::before {
   content: "";
-  position: absolute;
-  left: -11px;
-  top: .53em;
   width: .36em;
   height: .36em;
   border: solid currentColor;
@@ -140,7 +138,12 @@ main:has(.portfolio) { background: transparent; padding: 31px 36px 30px }
 .work blockquote { margin: 8px 0; padding: 2px 18px; border-inline-start: 5px solid var(--accent) }
 .work :is(ul, ol):not(.comments *) { margin: 8px 0 8px 1em; padding: 0; color: var(--muted) }
 .work ul > li:not(.comments *) { position: relative; list-style: none; margin-left: .1em }
-.work ul > li:not(.comments *)::before { color: var(--accent) }
+.work ul > li:not(.comments *)::before {
+  position: absolute;
+  left: -11px;
+  top: .53em;
+  color: var(--accent);
+}
 .work table { width: 100%; color: var(--muted) }
 .work :is(table, details, summary) { margin-block: 8px }
 .work td, .work th { padding: 3px 10px }
@@ -197,6 +200,7 @@ main:has(.portfolio) { background: transparent; padding: 31px 36px 30px }
   body { display: block }
   body:not(:has(.portfolio)) { background: white }
   .sidebar { padding: 26px 36px 20px }
+  .sidebar nav a { min-height: 44px }
   .masthead { display: flex; flex-wrap: wrap; align-items: start }
   .brand { margin: 10px 0 8px auto; font-size: 1.125rem }
   main { padding: 0 16px 60px }
