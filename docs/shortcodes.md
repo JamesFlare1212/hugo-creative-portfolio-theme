@@ -6,6 +6,8 @@ Keep a blank line between block shortcodes and surrounding paragraphs. Put media
 
 All examples below work with Goldmark's default raw HTML policy. No separate gallery loader is needed. Use `hugo --panicOnWarning` before publishing. Invalid sizes, unsupported choices, missing required arguments and missing player files produce build errors. A leading-slash path or external URL still needs a link check.
 
+For interactive examples of every component group, run `bash scripts/docs.sh serve` from the theme root. The [documentation site](http://localhost:1314/) includes local video, audio and PDF samples and an adjustable gallery. See the [docs guide](../docsSite/README.md) for build instructions.
+
 ## Images
 
 ```md

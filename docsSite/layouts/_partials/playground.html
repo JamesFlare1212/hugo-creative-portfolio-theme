@@ -1,0 +1,30 @@
+{{ $base := relURL "preview/" }}
+<div class="playground" data-preview="{{ $base }}">
+  <div class="toolbar">
+    <fieldset class="segments">
+      <legend class="visually-hidden">Layout</legend>
+      {{ range slice "grid" "classic" }}
+        <label><input type="radio" name="layout" value="{{ . }}"{{ if eq . "grid" }} checked{{ end }}>{{ partial "icon.html" . }}{{ humanize . }}</label>
+      {{ end }}
+    </fieldset>
+    <fieldset class="palettes">
+      <legend class="visually-hidden">Palette</legend>
+      {{ range slice "sea" "blue" "green" "pink" "red" "violet" }}
+        <label data-style="{{ . }}" title="{{ humanize . }}"><input type="radio" name="palette" value="{{ . }}" aria-label="{{ humanize . }}"{{ if eq . "sea" }} checked{{ end }}><span>{{ partial "icon.html" "check" }}</span></label>
+      {{ end }}
+      <output>Sea</output>
+    </fieldset>
+    <fieldset class="devices">
+      <legend class="visually-hidden">Preview size</legend>
+      {{ range slice "desktop" "mobile" }}
+        <label title="{{ humanize . }}"><input type="radio" name="device" value="{{ . }}" aria-label="{{ humanize . }}"{{ if eq . "desktop" }} checked{{ end }}>{{ partial "icon.html" . }}</label>
+      {{ end }}
+    </fieldset>
+    <a class="launch" href="{{ $base }}grid/" target="_blank" rel="noopener" title="Open demo in a new tab" aria-label="Open demo in a new tab">{{ partial "icon.html" "external" }}</a>
+  </div>
+  <div class="stage">
+    <iframe src="{{ $base }}grid/" title="Interactive example portfolio" width="1160" height="650"></iframe>
+  </div>
+</div>
+{{ partial "code.html" (dict "label" "hugo.toml" "language" "toml" "text" "[params]\n  layoutStyle = \"grid\"\n  style = \"sea\"") }}
+<noscript><p>Open the <a href="{{ $base }}grid/">grid example</a> or the <a href="{{ $base }}classic/">classic example</a>.</p></noscript>

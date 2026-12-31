@@ -1,0 +1,19 @@
+baseURL = "https://example.org/"
+title = "Creative Portfolio Docs"
+locale = "en-US"
+themesDir = ".."
+theme = "."
+disableKinds = ["taxonomy", "term", "rss"]
+
+[params]
+  style = "sea"
+  repository = "https://github.com/JamesFlare1212/hugo-creative-portfolio-theme"
+  description = "Set up Creative Portfolio for Hugo, try layouts and palettes, and explore live shortcode examples."
+
+[[module.mounts]]
+  source = "assets"
+  target = "assets"
+
+[[module.mounts]]
+  source = "../exampleSite/assets/img"
+  target = "assets/img"

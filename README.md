@@ -4,6 +4,10 @@ A Hugo theme for artwork, process journals and writing. The example uses the Sea
 
 ![Example portfolio](images/screenshot.png)
 
+## Interactive documentation
+
+From this checkout, run `bash scripts/docs.sh serve` and open [the documentation site](http://localhost:1314/). Try both layouts and six palettes in the playground, adjust the [gallery](http://localhost:1314/images/), and copy working examples. The [documentation guide](docsSite/README.md) covers production builds, hosting under a path prefix and adding examples. The documentation and the example portfolio use separate ports.
+
 ## Quick start
 
 Use Hugo Extended **0.166.0**, the version pinned in [CI](.github/workflows/example.yml). Run the included example directly from the checkout.

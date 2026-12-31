@@ -1,0 +1,12 @@
+<fieldset class="gallery-options">
+  <legend class="visually-hidden">Gallery settings</legend>
+  <label>Columns
+    <select name="columns">{{ range seq 6 }}<option>{{ . }}</option>{{ end }}</select>
+  </label>
+  <label>Mobile limit
+    <select name="mobile">{{ range seq 3 }}<option>{{ . }}</option>{{ end }}</select>
+  </label>
+  <label>Crop
+    <select name="crop">{{ range slice "1:1" "4:3" "3:2" "16:9" "3:4" "Natural" }}<option>{{ . }}</option>{{ end }}</select>
+  </label>
+</fieldset>

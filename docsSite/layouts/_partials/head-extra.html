@@ -1,0 +1,8 @@
+<link rel="icon" href="{{ relURL "docs.svg" }}" type="image/svg+xml">
+{{ if .IsHome }}
+<script>
+  const device = new URLSearchParams(location.search).get('device')
+  document.documentElement.dataset.device = ['desktop', 'mobile'].includes(device)
+    ? device : (innerWidth < 720 ? 'mobile' : 'desktop')
+</script>
+{{ end }}

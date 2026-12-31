@@ -1,0 +1,5 @@
+<div class="color-list">
+  {{- range slice "sea" "blue" "green" "pink" "red" "violet" }}
+    <a href="{{ site.Home.RelPermalink }}?palette={{ . }}" data-style="{{ . }}"><span></span>{{ humanize . }}</a>
+  {{- end }}
+</div>

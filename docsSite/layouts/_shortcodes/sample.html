@@ -1,0 +1,16 @@
+{{- $id := .Get 0 -}}
+{{- if not (findRE "^[a-z0-9-]+$" $id) }}{{ errorf "Invalid sample name %q" $id }}{{ end -}}
+{{- $pattern := printf `(?s)\{\{< sample "%s" >\}\}(.*?)\{\{< /sample >\}\}` $id -}}
+{{- $matches := findRESubmatch $pattern .Page.RawContent -}}
+{{- if ne (len $matches) 1 }}{{ errorf "Use a unique sample name %q in %s" $id .Page.File.Path }}{{ end -}}
+<div class="example">
+  {{ if eq $id "gallery" }}{{ partial "gallery-options.html" . }}{{ end }}
+  <div class="result">{{ .Inner }}</div>
+  <div class="source">
+    <details class="code-box">
+      <summary>View shortcode</summary>
+      <pre><code>{{ strings.TrimSpace (index $matches 0 1) }}</code></pre>
+    </details>
+    {{ partial "copy.html" . }}
+  </div>
+</div>

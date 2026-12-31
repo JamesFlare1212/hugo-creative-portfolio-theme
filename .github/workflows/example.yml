@@ -35,3 +35,10 @@ jobs:
           ! grep -Eq 'id="artalk"|/js/comments\.' exampleSite/public/portfolio/work4/index.html
       - name: Check media, nested shortcodes and component assets in both layouts
         run: HUGO=./hugo bash tests/shortcodes.sh
+      - name: Build the documentation and verify both embedded portfolios
+        env:
+          HUGO: ./hugo
+          DOCS_BASE_URL: https://example.org/theme-docs/
+        run: |
+          bash scripts/docs.sh build
+          python3 tests/docs.py

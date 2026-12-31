@@ -1,0 +1,4 @@
+<div class="code-box">
+  <div class="code-head"><span>{{ .label }}</span>{{ partial "copy.html" . }}</div>
+  <pre><code data-language="{{ .language }}">{{ strings.TrimSpace .text }}</code></pre>
+</div>

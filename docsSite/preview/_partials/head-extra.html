@@ -1,0 +1,14 @@
+<script>
+  const palette = new URLSearchParams(location.search).get('style')
+  if (['sea', 'blue', 'green', 'pink', 'red', 'violet'].includes(palette)) {
+    document.documentElement.dataset.style = palette
+    document.addEventListener('DOMContentLoaded', () => {
+      for (const a of document.querySelectorAll('a[href]')) {
+        if (a.origin !== location.origin || !a.pathname.endsWith('/')) continue
+        const url = new URL(a.href)
+        url.searchParams.set('style', palette)
+        a.href = url
+      }
+    })
+  }
+</script>
