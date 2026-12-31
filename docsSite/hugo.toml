@@ -1,19 +1,73 @@
 baseURL = "https://example.org/"
 title = "Creative Portfolio Docs"
 locale = "en-US"
-themesDir = ".."
-theme = "."
+theme = "hugo-creative-portfolio-theme"
 disableKinds = ["taxonomy", "term", "rss"]
+
+[markup.highlight]
+  style = "github"
 
 [params]
   style = "sea"
-  repository = "https://github.com/JamesFlare1212/hugo-creative-portfolio-theme"
-  description = "Set up Creative Portfolio for Hugo, try layouts and palettes, and explore live shortcode examples."
+  description = "Documentation and examples for the Creative Portfolio Hugo theme."
+  sidebarAbout = ["Setup guides and working examples for Hugo."]
 
-[[module.mounts]]
-  source = "assets"
-  target = "assets"
+[[params.navlinks]]
+  name = "All guides"
+  url = "/"
 
-[[module.mounts]]
-  source = "../exampleSite/assets/img"
-  target = "assets/img"
+[[params.navlinks]]
+  name = "Installation"
+  url = "installation/"
+
+[[params.navlinks]]
+  name = "Layout & color"
+  url = "appearance/"
+
+[[params.navlinks]]
+  name = "Navigation"
+  url = "navigation/"
+
+[[params.navlinks]]
+  name = "Project pages"
+  url = "projects/"
+
+[[params.navlinks]]
+  name = "Images & galleries"
+  url = "images/"
+
+[[params.navlinks]]
+  name = "Compare & carousel"
+  url = "comparison/"
+
+[[params.navlinks]]
+  name = "Video & audio"
+  url = "media/"
+
+[[params.navlinks]]
+  name = "PDF & downloads"
+  url = "documents/"
+
+[[params.navlinks]]
+  name = "Tabs & columns"
+  url = "tabs/"
+
+[[params.navlinks]]
+  name = "Details & callouts"
+  url = "callouts/"
+
+[[params.navlinks]]
+  name = "Diagrams"
+  url = "diagrams/"
+
+[[params.navlinks]]
+  name = "Integrations"
+  url = "integrations/"
+
+[[params.navlinks]]
+  name = "Migration"
+  url = "migration/"
+
+[[params.navlinks]]
+  name = "GitHub"
+  url = "https://github.com/JamesFlare1212/hugo-creative-portfolio-theme"

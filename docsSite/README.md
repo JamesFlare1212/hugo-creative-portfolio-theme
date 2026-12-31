@@ -1,30 +1,32 @@
-# Creative Portfolio documentation
+# Creative Portfolio guides
 
-The documentation runs on the theme in this checkout, using its default grid and Sea palette. Its homepage and chapters use the shared base template, sidebar, article, attribution and mobile menu. It is separate from the [example portfolio](../exampleSite/) and does not install templates or assets into a consumer site.
+The documentation is a regular Hugo site. Its inputs are [hugo.toml](hugo.toml), Markdown, and the [media in each page bundle](content/). Every template, stylesheet, script and shortcode comes from Hugo or the installed theme. The site has no build step of its own.
 
-## Preview and build
+## Preview the checkout
 
-From the theme repository root, use Hugo Extended 0.166.0 and Bash.
-
-```sh
-bash scripts/docs.sh serve
-```
-
-Open [the playground](http://localhost:1314/). Set `DOCS_PORT` to choose another port. The script builds the real example portfolio twice, once per layout. It then starts the docs server in memory. Restart it after editing the embedded example content, the preview layout override or shared theme code used in the two embedded sites. Documentation pages and their component examples reload on edit.
+Run Hugo Extended 0.166.0 from the root of the theme repository.
 
 ```sh
-DOCS_BASE_URL=https://example.org/theme-docs/ bash scripts/docs.sh build
-python3 tests/docs.py
+hugo server --source docsSite --themesDir .. --theme . --port 1314
 ```
 
-The smoke test uses the URL above to catch links that escape a deployment prefix. Python is only needed for that check. For publication, replace the example URL with the actual public address and build again. Serve the entire `docsSite/public/` directory at that address. The docs and both previews must share an origin. A production build never starts a server or publishes to a hosting provider.
+Open [the guide index](http://localhost:1314/). The two theme flags point Hugo at this checkout instead of an installed copy.
 
-## Authoring
+## Use a normal installation
 
-- Keep documentation pages under `content/`. Set `title`, `weight`, `group` and `terms`. Keep each navigation group together in weight order. Search uses the page title and terms.
-- Wrap each working example in `{{< sample "unique-name" >}}` and `{{< /sample >}}`. Use one unique lowercase name per page. Keep the shortcode in the page itself. Hugo renders it with the theme and the wrapper extracts its source for copying.
-- Use a regular code fence for configuration. For source-only shortcode examples, use Hugo’s escaped delimiters as in [Integrations](content/integrations.md). Avoid embedding third-party scripts, personal data or live analytics.
-- The docs mount the example portfolio’s image directory under `assets/img/`. The [comparison](content/comparison/), [players](content/media/) and [booklet](content/documents/) use local demo files. The film is silent and the sound example is synthesized surf. Regenerate PDF pages with `python3 scripts/pdf-previews.py docsSite/content/documents/harbour.pdf` when replacing the booklet.
-- The homepage is [regular Markdown](content/_index.md) with a [playground shortcode](layouts/_shortcodes/playground.html). Keep the theme’s base, sidebar, home and page templates inherited.
-- Leave `params.navlinks` unset. [Section links](layouts/_partials/section-links.html) fill the theme’s navigation with grouped chapters and a search button. [Main end](layouts/_partials/main-end.html) provides chapter links, the search dialog and docs scripts. Scope extra styles to documentation controls and examples.
-- The preview-only head override carries the selected palette into the standalone demo. Playground settings affect the example inside the frame. The documentation site follows its own `hugo.toml` settings.
+Copy `hugo.toml` and `content/` into an empty directory. Install the theme there and start Hugo.
+
+```sh
+git init
+git submodule add https://github.com/JamesFlare1212/hugo-creative-portfolio-theme.git themes/hugo-creative-portfolio-theme
+hugo server
+```
+
+Set `baseURL` to the publishing address and run `hugo --minify --panicOnWarning`. Publish the complete `public/` directory.
+
+## Write a guide
+
+- Set `title`, `description` and `weight` in the page front matter. Add `image` for a cover or omit it for a text-only card. The homepage automatically lists all regular pages in the masonry layout.
+- Add the guide to `params.navlinks` and update the Markdown links at the ends of adjacent guides. Keep existing URLs stable.
+- Use the same [shortcodes](../docs/shortcodes.md) available to a portfolio author. Follow each live example with a `details` block containing Hugo’s `highlight` shortcode. Set `markdown=false` on the disclosure and escape the sample delimiters as in [Images & galleries](content/images/index.md). Check that the displayed source matches the live example.
+- Use local media for interactive examples. The short film is silent and the audio sample is synthesized surf. When replacing the PDF, regenerate its AVIF previews with the [optional theme utility](../scripts/pdf-previews.py) and commit them with the booklet.

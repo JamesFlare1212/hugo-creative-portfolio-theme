@@ -1,17 +1,21 @@
 +++
 title = "PDF & downloads"
-weight = 100
-group = "Components"
-terms = "document pdf pagination brochure pages previews avif download attachment link"
+weight = 80
+description = "Turn the pages of a small illustrated book and download the original."
+image = "previews/harbour/page-0001.avif"
 +++
 
 Page through the booklet below. The image and title open the selected page in the original PDF. Download saves the whole document.
 
 ## Inline PDF
 
-{{< sample "pdf" >}}
 {{< pdf src="harbour.pdf" title="The harbour" width=660 >}}
-{{< /sample >}}
+
+{{< details summary="View Markdown" markdown=false >}}
+{{< highlight md >}}
+{{</* pdf src="harbour.pdf" title="The harbour" width=660 */>}}
+{{< /highlight >}}
+{{< /details >}}
 
 Keep the PDF next to `index.md`. Use `page=2` to start on the second page and `width` to limit the preview width. With the pager focused, use the left and right arrow keys.
 
@@ -39,8 +43,16 @@ Commit the numbered images with the PDF. Normal builds only need Hugo. Without p
 
 ## Direct download
 
-{{< sample "download" >}}
 {{< download src="harbour.pdf" title="Download the three-page booklet (PDF)" >}}
-{{< /sample >}}
+
+{{< details summary="View Markdown" markdown=false >}}
+{{< highlight md >}}
+{{</* download src="harbour.pdf" title="Download the three-page booklet (PDF)" */>}}
+{{< /highlight >}}
+{{< /details >}}
 
 Use `download` for any file. The link text defaults to the filename. Browsers may open files on other domains instead of downloading them.
+
+---
+
+Previous · [Video & audio]({{< relref "/media" >}}) · Next · [Tabs & columns]({{< relref "/tabs" >}})

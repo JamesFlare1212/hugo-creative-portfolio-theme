@@ -12,13 +12,12 @@ class Document(HTMLParser):
         super().__init__()
         self.file = file
         self.url = urljoin(base, file.relative_to(root).as_posix())
-        self.examples = 0
-        self.sources = 0
+        self.in_code = False
+        self.tags = set()
         self.classes = set()
         self.scripts = set()
         self.feed(file.read_text())
         self.close()
-        assert self.examples == self.sources, file
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -26,8 +25,11 @@ class Document(HTMLParser):
         self.classes.update(classes)
         if tag == "script" and "src" in attrs:
             self.scripts.add(Path(attrs["src"]).name.split(".")[0])
-        self.examples += "example" in classes
-        self.sources += "source" in classes
+        if self.in_code:
+            assert tag in ("code", "span", "br"), (self.file, "Rendered HTML inside a code sample", tag)
+        if tag == "pre":
+            self.in_code = True
+        self.tags.add(tag)
         links = [attrs[key] for key in ("href", "src", "poster", "data-module") if key in attrs]
         if "data-pages" in attrs:
             links.extend(json.loads(attrs["data-pages"]))
@@ -43,18 +45,39 @@ class Document(HTMLParser):
                 path /= "index.html"
             assert path.is_file(), (self.file, link)
 
+    def handle_endtag(self, tag):
+        if tag == "pre":
+            self.in_code = False
 
-for page in root.rglob("*.html"):
-    document = Document(page)
-    if root / "preview" not in page.parents and page.name == "index.html":
-        assert {"sidebar", "menu-toggle", "brand", "work"} <= document.classes, page
-        assert {"menu", "docs"} <= document.scripts, page
 
-for mode in ("grid", "classic"):
-    preview = (root / "preview" / mode / "index.html").read_text()
-    assert f"/theme-docs/preview/{mode}/css/" in preview
-    assert ("class=drawer " in preview) == (mode == "classic")
+for directory in ("layouts", "assets", "preview", "static"):
+    folder = Path("docsSite", directory)
+    assert not any(p.suffix in {".html", ".js", ".css"} for p in folder.rglob("*")), folder
 
-for slug in ("images", "comparison", "media", "documents", "tabs", "callouts", "diagrams"):
-    document = Document(root / slug / "index.html")
-    assert document.examples, slug
+pages = {}
+for file in root.rglob("*.html"):
+    document = Document(file)
+    assert {"sidebar", "menu-toggle", "drawer", "brand"} <= document.classes, file
+    assert "menu" in document.scripts and "docs" not in document.scripts, file
+    if file.name == "index.html":
+        if file == root / "index.html":
+            assert {"portfolio", "project", "cover", "writing"} <= document.classes
+            assert "ResizeObserver" in file.read_text()
+        else:
+            assert "work" in document.classes, file
+            pages[file.parent.name] = document
+
+for slug, component in {
+    "images": "gallery",
+    "comparison": "compare",
+    "media": "media-player",
+    "documents": "pdf-document",
+    "tabs": "tabs",
+    "callouts": "callout",
+    "diagrams": "diagram",
+}.items():
+    assert component in pages[slug].classes, slug
+    assert {"details", "pre"} <= pages[slug].tags, slug
+
+assert {"video", "audio"} <= pages["media"].tags
+assert "carousel" in pages["comparison"].classes

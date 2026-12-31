@@ -1,8 +1,7 @@
 +++
 title = "Integrations"
-weight = 60
-group = "Configuration"
-terms = "artalk disqus comments analytics matomo umami google contact privacy server"
+weight = 120
+description = "Configure Artalk comments and choose how to collect analytics in production."
 +++
 
 Comment and analytics services are optional. This documentation site leaves them disabled.
@@ -55,3 +54,7 @@ Use `config/development/params.toml` to disable Artalk during local preview.
 [artalk]
   enable = false
 ```
+
+---
+
+Previous · [Diagrams]({{< relref "/diagrams" >}}) · Next · [Migration]({{< relref "/migration" >}})

@@ -1,11 +1,10 @@
 +++
 title = "Navigation"
-weight = 40
-group = "Configuration"
-terms = "home sidebar navlinks links logo copyright social contact about email formAction formspree"
+weight = 30
+description = "Choose a homepage, write a sidebar introduction and add links to your work."
 +++
 
-The sidebar uses your site title, a short introduction and the links you choose. Open the [demo]({{< preview-url "grid" >}}) and try Work, About and Get in touch.
+The sidebar uses your site title, a short introduction and the links you choose. On a phone, open **Menu** to see the same links in a drawer.
 
 ## Choose a homepage
 
@@ -36,13 +35,23 @@ title = "Studio North"
 
 A body in `content/_index.md` takes priority over `home = true`. Without either, the homepage lists all regular pages. Internal links use published paths. Missing pages are omitted. Use `external = true` for site-relative files outside Hugo’s content tree.
 
-## Group links by chapter
+## Link to individual pages
 
-Without `params.navlinks`, the theme lists top-level sections. This documentation site supplies [grouped links](https://github.com/JamesFlare1212/hugo-creative-portfolio-theme/blob/master/docsSite/layouts/_partials/section-links.html) through `layouts/_partials/section-links.html`. The theme still provides the sidebar and the mobile menu. Use `layouts/_partials/main-end.html` for previous and next links after the article.
+This site lists all guides on the homepage and links to each one through `params.navlinks`. The order of these entries sets the menu order. The `weight` of each page sets its position in the collection.
+
+```toml
+[[params.navlinks]]
+  name = "All guides"
+  url = "/"
+
+[[params.navlinks]]
+  name = "Installation"
+  url = "installation/"
+```
 
 ## Profiles and contact
 
-Create `content/about/_index.md` and `content/contact/_index.md` as standalone sections. With no form endpoint, the contact page shows its text and [profile links]({{< preview-url "grid" "contact/" >}}).
+Create `content/about/_index.md` and `content/contact/_index.md` as standalone sections. With no form endpoint, the contact page shows its text and profile links.
 
 ```toml
 [params.social]
@@ -52,3 +61,7 @@ Create `content/about/_index.md` and `content/contact/_index.md` as standalone s
 ```
 
 To enable a contact form, set `formAction` under your existing `[params]` table to an endpoint that accepts form submissions. The legacy `params.email` setting is reserved for Formspree.
+
+---
+
+Previous · [Layout & color]({{< relref "/appearance" >}}) · Next · [Project pages]({{< relref "/projects" >}})

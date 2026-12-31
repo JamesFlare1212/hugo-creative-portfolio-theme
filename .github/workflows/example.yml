@@ -33,12 +33,14 @@ jobs:
           test "$(grep -c 'id="artalk"' exampleSite/public/portfolio/work1/index.html)" -eq 1
           test "$(grep -c 'id="artalk"' exampleSite/public/portfolio/work2/index.html)" -eq 1
           ! grep -Eq 'id="artalk"|/js/comments\.' exampleSite/public/portfolio/work4/index.html
-      - name: Check media, nested shortcodes and component assets in both layouts
+      - name: Check media, nested shortcodes and component assets
         run: HUGO=./hugo bash tests/shortcodes.sh
-      - name: Build the documentation and verify both embedded portfolios
-        env:
-          HUGO: ./hugo
-          DOCS_BASE_URL: https://example.org/theme-docs/
+      - name: Build the documentation with the installed theme
         run: |
-          bash scripts/docs.sh build
+          site=$(mktemp -d)
+          cp -R docsSite/content docsSite/hugo.toml "$site/"
+          theme="$site/themes/hugo-creative-portfolio-theme"
+          mkdir -p "$theme"
+          cp -R archetypes assets layouts theme.toml "$theme/"
+          ./hugo --source "$site" --baseURL https://example.org/theme-docs/ --destination "$PWD/docsSite/public" --minify --panicOnWarning
           python3 tests/docs.py

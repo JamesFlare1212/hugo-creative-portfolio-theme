@@ -1,23 +1,20 @@
-{{ $classic := eq site.Params.layoutstyle "classic" }}
 {{ if strings.TrimSpace .RawContent }}
   {{ partial "article.html" . }}
 {{ else }}
   <h1 class="visually-hidden">{{ partial "title.html" . }}</h1>
 {{ end }}
 <div class="portfolio">
-{{ if $classic }}
-  {{ with resources.Get "js/masonry.js" | js.Build (dict "minify" true "format" "iife") }}
-    <script>{{ .Content | safeJS }}</script>
-  {{ end }}
+{{ with resources.Get "js/masonry.js" | js.Build (dict "minify" true "format" "iife") }}
+  <script>{{ .Content | safeJS }}</script>
 {{ end }}
   {{- $first := true -}}
   {{ range .RegularPagesRecursive }}
     <article class="project{{ if not .Params.image }} writing{{ else if .Params.showonlyimage }} image-only{{ end }}">
       <a href="{{ .RelPermalink }}">
         {{- if .Params.image }}
-          {{ if $classic }}<span class="cover">{{ end }}
+          <span class="cover">
           {{ partial "media/image.html" (dict "page" . "src" .Params.image "cover" true "alt" "" "priority" $first) }}
-          {{ if $classic }}</span>{{ end }}
+          </span>
           {{- $first = false -}}
         {{ end }}
         <div class="project-text">

@@ -1,12 +1,18 @@
 # Creative Portfolio v2
 
-A Hugo theme for artwork, process journals and writing. The example uses the Sea palette. Projects follow Hugo’s page order. Choose the default grid or the classic card layout. The sidebar becomes a menu on small screens.
+A Hugo theme for artwork, process journals and writing. The example uses the Sea palette. Collections use masonry and preserve Hugo’s page order. The sidebar becomes a menu on small screens.
 
 ![Example portfolio](images/screenshot.png)
 
-## Interactive documentation
+## Documentation site
 
-From this checkout, run `bash scripts/docs.sh serve` and open [the documentation site](http://localhost:1314/). Try both layouts and six palettes in the playground, adjust the [gallery](http://localhost:1314/images/), and copy working examples. The [documentation guide](docsSite/README.md) covers production builds, hosting under a path prefix and adding examples. The documentation and the example portfolio use separate ports.
+The [guides](docsSite/README.md) use the same theme, configuration options and shortcodes as an ordinary portfolio. Each guide is a regular page with an optional cover. The homepage doubles as a masonry example.
+
+```sh
+hugo server --source docsSite --themesDir .. --theme . --port 1314
+```
+
+Open [the documentation site](http://localhost:1314/). Try the [gallery](http://localhost:1314/images/) or [PDF viewer](http://localhost:1314/documents/) and expand **View Markdown** to see the source.
 
 ## Quick start
 
@@ -20,19 +26,16 @@ For an existing site, place this checkout at `themes/hugo-creative-portfolio-the
 
 Read the [upgrade and verification guide](docs/v2.md) before switching an existing installation.
 
-## Layout
+## Masonry layout
 
-Leave `params.layoutStyle` unset for the default grid. To keep the original Creative Portfolio appearance when upgrading, add these keys to the site's existing parameters.
+Collections place each new card under the shortest column. The layout uses one column below 768px, two from 768px, three from 992px and four from 1200px. White cards show each project’s full description. The sidebar becomes a sliding drawer on phones. Without scripting, the same links remain visible and the cards flow in rows.
+
+Choose a palette under `[params]`. Sea is the default. No layout selector is needed.
 
 ```toml
 [params]
-  layoutStyle = "classic"
   style = "sea"
 ```
-
-The layout and color palette are independent. Classic uses white cards, full descriptions, uppercase headings, a sliding mobile menu and square gallery thumbnails. Original images open at their own aspect ratio. A small inline script packs cards into the shortest column as the page arrives. With scripts disabled, cards flow in reading order and the mobile navigation stays visible.
-
-Preview classic mode from this checkout with `HUGO_PARAMS_LAYOUTSTYLE=classic hugo server --source exampleSite`.
 
 ## Site settings
 
@@ -44,7 +47,7 @@ Preview classic mode from this checkout with `HUGO_PARAMS_LAYOUTSTYLE=classic hu
 
 ## Shortcodes
 
-See the [shortcode reference](docs/shortcodes.md) for images, players, PDF previews, downloads, tabs, columns, callouts, before-and-after comparisons, carousels, hosted video, diagrams and comments. The [component examples](exampleSite/content/components/index.md) are available at `/components/` when running the example site. Use `bash tests/shortcodes.sh` to exercise both layouts.
+See the [shortcode reference](docs/shortcodes.md) for images, players, PDF previews, downloads, tabs, columns, callouts, before-and-after comparisons, carousels, hosted video, diagrams and comments. The [component examples](exampleSite/content/components/index.md) are available at `/components/` when running the example site. Use `bash tests/shortcodes.sh` to check shortcode rendering and asset paths.
 
 ## Projects and media
 

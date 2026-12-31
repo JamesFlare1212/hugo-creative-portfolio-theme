@@ -4,7 +4,7 @@ licenselink = "https://github.com/JamesFlare1212/hugo-creative-portfolio-theme/b
 description = "A responsive Hugo portfolio for visual projects and writing."
 homepage = "https://github.com/JamesFlare1212/hugo-creative-portfolio-theme"
 tags = ["creative", "portfolio", "projects", "minimal", "responsive"]
-features = ["CSS Grid", "responsive images", "lightbox", "Artalk", "Pele", "RSS"]
+features = ["Masonry layout", "responsive images", "lightbox", "Artalk", "Pele", "RSS"]
 min_version = "0.166.0"
 
 [author]

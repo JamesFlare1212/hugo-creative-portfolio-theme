@@ -1,8 +1,8 @@
 +++
 title = "Installation"
 weight = 10
-group = "Getting started"
-terms = "hugo git submodule getting started setup new site preview build deploy"
+description = "Set up Hugo, add the theme and publish your first project."
+image = "images/gravity-paper.avif"
 +++
 
 Start with Hugo Extended 0.166.0 and Git. The theme builds its styles, scripts and responsive images with Hugo.
@@ -30,7 +30,6 @@ theme = "hugo-creative-portfolio-theme"
 
 [params]
   style = "sea"
-  layoutStyle = "grid"
   sidebarAbout = ["Print, motion and illustration."]
 
 [[params.navlinks]]
@@ -56,3 +55,7 @@ hugo --environment production --panicOnWarning --minify
 ```
 
 Publish the contents of `public/`. Configure your host to fetch submodules. Projects under a URL prefix such as `/studio/` need that prefix in `baseURL`.
+
+---
+
+Next · [Layout & color]({{< relref "/appearance" >}})

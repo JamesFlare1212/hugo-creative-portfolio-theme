@@ -14,18 +14,13 @@
     {{- $info = merge $info (dict "width" .Width "height" .Height) -}}
   {{- end -}}
 {{- end -}}
-{{- $sizes := "(max-width: 55rem) 90vw, min(70vw, 62rem)" -}}
-{{- if $cover }}{{ $sizes = "(max-width: 37.49rem) 90vw, (max-width: 55rem) 44vw, (max-width: 71rem) 33vw, (max-width: 89rem) 23vw, 18vw" }}{{ end -}}
-{{- if eq site.Params.layoutstyle "classic" -}}
-  {{- if $cover }}
-    {{- $sizes = "(min-width: 1200px) calc(18.75vw - 41px), (min-width: 992px) calc(25vw - 44px), (min-width: 768px) calc(33.33vw - 51px), calc(100vw - 72px)" -}}
-  {{- else -}}
-    {{- $sizes = "(min-width: 1200px) calc(50vw - 108px), (min-width: 992px) calc(75vw - 82px), (min-width: 768px) calc(66.67vw - 82px), calc(100vw - 32px)" -}}
-  {{- end -}}
+{{- $sizes := "(min-width: 1200px) calc(50vw - 108px), (min-width: 992px) calc(75vw - 82px), (min-width: 768px) calc(66.67vw - 82px), calc(100vw - 32px)" -}}
+{{- if $cover }}
+  {{- $sizes = "(min-width: 1200px) calc(18.75vw - 41px), (min-width: 992px) calc(25vw - 44px), (min-width: 768px) calc(33.33vw - 51px), calc(100vw - 72px)" -}}
 {{- end -}}
 <img src="{{ $info.src }}" alt="{{ .alt }}"
   {{- if .inlineWidth }} style="width:{{ .inlineWidth }}px"
-  {{- else if and $cover (eq site.Params.layoutstyle "classic") $info.width }} style="max-width:{{ $info.width }}px"{{ end }}
+  {{- else if and $cover $info.width }} style="max-width:{{ $info.width }}px"{{ end }}
   {{- with .title }} title="{{ . }}"{{ end }}
   {{- if $info.width }} width="{{ $info.width }}" height="{{ $info.height }}"
   {{- else }}{{ with findRESubmatch `^(\d+)x(\d+)$` (.size | default "") }} width="{{ index . 0 1 }}" height="{{ index . 0 2 }}"{{ end }}{{ end }}

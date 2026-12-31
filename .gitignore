@@ -6,5 +6,4 @@ public/
 **/resources/_gen/
 exampleSite/assets/jsconfig.json
 
-docsSite/static/preview/
 docsSite/assets/jsconfig.json

@@ -116,7 +116,6 @@ html:has(.viewer[open]) { overflow: hidden }
 .work .gallery[data-columns] {
   --count: min(var(--gallery-columns), var(--gallery-limit, 6));
   --tile: calc(100% / var(--count));
-  grid-template-columns: repeat(var(--count), minmax(0, 1fr));
 }
 .gallery[data-layout=grid] .work-figure { aspect-ratio: var(--gallery-ratio, 1) }
 .gallery[data-layout=grid] .work-figure > a { height: 100% }

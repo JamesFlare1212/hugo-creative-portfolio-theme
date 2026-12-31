@@ -2,9 +2,7 @@
 <div class="social">
   {{ $services := slice }}
   {{ range $name, $_ := . }}{{ $services = $services | append $name }}{{ end }}
-  {{ if eq site.Params.layoutstyle "classic" }}
-    {{ $services = union (slice "instagram" "email" "linkedin") $services }}
-  {{ end }}
+  {{ $services = union (slice "instagram" "email" "linkedin") $services }}
   {{ range $service := $services }}
     {{ with $url := index site.Params.social $service }}
     {{ $name := humanize $service }}

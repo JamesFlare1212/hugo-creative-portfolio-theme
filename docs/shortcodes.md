@@ -6,7 +6,7 @@ Keep a blank line between block shortcodes and surrounding paragraphs. Put media
 
 All examples below work with Goldmark's default raw HTML policy. No separate gallery loader is needed. Use `hugo --panicOnWarning` before publishing. Invalid sizes, unsupported choices, missing required arguments and missing player files produce build errors. A leading-slash path or external URL still needs a link check.
 
-For interactive examples of every component group, run `bash scripts/docs.sh serve` from the theme root. The [documentation site](http://localhost:1314/) includes local video, audio and PDF samples and an adjustable gallery. See the [docs guide](../docsSite/README.md) for build instructions.
+For interactive examples of every component group, run `hugo server --source docsSite --themesDir .. --theme . --port 1314` from the theme root. The [documentation site](http://localhost:1314/) includes local video, audio and PDF samples and galleries with square and natural thumbnails. See the [docs guide](../docsSite/README.md) for build instructions.
 
 ## Images
 
@@ -24,7 +24,7 @@ For interactive examples of every component group, run `bash scripts/docs.sh ser
 | `figure` | Use `src` and meaningful `alt`. Optional `link` targets a different full-size file. The legacy `link` plus `thumb` form inserts a thumbnail suffix when `src` is omitted. Use `size="1200x800"` for intrinsic dimensions when Hugo cannot read them. |
 | Block figure | Optional `width` sets the maximum width, in pixels by default. `class`, `title`, `caption`, `attr` and `attrlink` set the figure class, heading, caption, credit and credit link. |
 | Inline figure | Set `inline=true` and supply `alt`. Optional `width` accepts pixels. The linked thumbnail stays inside the paragraph. |
-| `gallery` | With no options, use the chosen theme layout. `columns` accepts 1–6, capped at two under 48rem and one under 30rem. With explicit columns, set `mobile` to 1–3 to override the cap below 48rem. `layout="natural"` retains photo proportions. `layout="grid"` crops thumbnails to squares. `ratio="4:3"` or `"4/3"` implies grid and cannot be combined with natural. |
+| `gallery` | Without options, thumbnails are square, with three columns on wide screens. `columns` accepts 1–6, capped at two under 48rem and one under 30rem. With explicit columns, set `mobile` to 1–3 to override the cap below 48rem. `layout="natural"` retains photo proportions. `ratio="4:3"` or `"4/3"` crops the thumbnails and cannot be combined with natural. |
 | Directory gallery | `{{< gallery dir="photos" />}}` reads `static/photos/`. `thumb` defaults to `-thumb`. Use explicit figures for custom order and descriptions. |
 
 An inline example is `{{< figure inline=true src="stamp.avif" alt="Printer’s mark" width=120 >}}`. Use a Markdown image for an unlinked illustration.
