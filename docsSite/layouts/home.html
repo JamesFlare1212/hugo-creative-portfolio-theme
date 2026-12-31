@@ -1,8 +1,0 @@
-{{ define "main" }}
-  <div class="intro-row">
-    <h1>{{ .Title }}</h1>
-    {{ with site.GetPage "/installation" }}<a href="{{ .RelPermalink }}">Installation {{ partial "icon.html" "next" }}</a>{{ end }}
-  </div>
-  <div class="lead">{{ .Content }}</div>
-  {{ partial "playground.html" . }}
-{{ end }}

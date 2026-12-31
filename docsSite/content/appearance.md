@@ -2,7 +2,6 @@
 title = "Layout & color"
 weight = 30
 group = "Configuration"
-icon = "palette"
 terms = "settings style colors sea blue red violet pink green layoutstyle classic grid default favicon typography palette styling"
 +++
 

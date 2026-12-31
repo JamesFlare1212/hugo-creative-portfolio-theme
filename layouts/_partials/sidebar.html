@@ -41,7 +41,7 @@
           <a href="{{ $href }}"{{ if and $page (or ($page.Eq $) (and $.IsHome ($page.Eq $home))) }} aria-current="page"{{ end }}>{{ .name }}</a>
         {{ end }}
       {{ else }}
-        {{ range site.Sections }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}
+        {{ partial "section-links.html" . }}
       {{ end }}
     </nav>
     {{ partial "social.html" . }}

@@ -1,6 +1,6 @@
 # Creative Portfolio documentation
 
-The documentation is a Hugo site that uses the checkout as its theme. It is separate from the [example portfolio](../exampleSite/) and does not install templates or assets into a consumer site.
+The documentation runs on the theme in this checkout, using its default grid and Sea palette. Its homepage and chapters use the shared base template, sidebar, article, attribution and mobile menu. It is separate from the [example portfolio](../exampleSite/) and does not install templates or assets into a consumer site.
 
 ## Preview and build
 
@@ -21,8 +21,10 @@ The smoke test uses the URL above to catch links that escape a deployment prefix
 
 ## Authoring
 
-- Keep documentation pages under `content/`. Set `title`, `weight`, `group`, `icon` and `terms`. Keep each navigation group together in weight order. Search uses the page title and terms.
+- Keep documentation pages under `content/`. Set `title`, `weight`, `group` and `terms`. Keep each navigation group together in weight order. Search uses the page title and terms.
 - Wrap each working example in `{{< sample "unique-name" >}}` and `{{< /sample >}}`. Use one unique lowercase name per page. Keep the shortcode in the page itself. Hugo renders it with the theme and the wrapper extracts its source for copying.
 - Use a regular code fence for configuration. For source-only shortcode examples, use Hugo’s escaped delimiters as in [Integrations](content/integrations.md). Avoid embedding third-party scripts, personal data or live analytics.
 - The docs mount the example portfolio’s image directory under `assets/img/`. The [comparison](content/comparison/), [players](content/media/) and [booklet](content/documents/) use local demo files. The film is silent and the sound example is synthesized surf. Regenerate PDF pages with `python3 scripts/pdf-previews.py docsSite/content/documents/harbour.pdf` when replacing the booklet.
-- Keep changes to the docs shell under `docsSite/layouts/` and `docsSite/assets/`. The preview-only head override carries the selected palette into the standalone demo. Leave shared theme defaults and site-specific values out of the docs shell.
+- The homepage is [regular Markdown](content/_index.md) with a [playground shortcode](layouts/_shortcodes/playground.html). Keep the theme’s base, sidebar, home and page templates inherited.
+- Leave `params.navlinks` unset. [Section links](layouts/_partials/section-links.html) fill the theme’s navigation with grouped chapters and a search button. [Main end](layouts/_partials/main-end.html) provides chapter links, the search dialog and docs scripts. Scope extra styles to documentation controls and examples.
+- The preview-only head override carries the selected palette into the standalone demo. Playground settings affect the example inside the frame. The documentation site follows its own `hugo.toml` settings.

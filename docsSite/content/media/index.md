@@ -2,7 +2,6 @@
 title = "Video & audio"
 weight = 90
 group = "Components"
-icon = "video"
 terms = "media poster mp4 video audio m4a webvtt track subtitles captions youtube vimeo native players"
 +++
 

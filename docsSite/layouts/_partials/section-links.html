@@ -1,0 +1,11 @@
+<button type="button" class="find" aria-label="Search documentation" aria-haspopup="dialog">
+  {{ partial "icon.html" "search" }}Search docs<kbd>/</kbd>
+</button>
+{{- $pages := slice site.Home | append site.RegularPages.ByWeight -}}
+{{- range $i, $page := $pages }}
+  {{- if or (eq $i 0) (ne $page.Params.group (index $pages (sub $i 1)).Params.group) }}
+    <h2 class="chapter-group">{{ $page.Params.group }}</h2>
+  {{- end }}
+  <a href="{{ $page.RelPermalink }}"{{ if $page.Eq $ }} aria-current="page"{{ end }} data-keywords="{{ $page.Params.terms }}">{{ $page.LinkTitle }}</a>
+{{- end }}
+<a class="repository" href="{{ site.Params.repository }}">GitHub {{ partial "icon.html" "external" }}</a>

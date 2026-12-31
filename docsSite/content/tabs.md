@@ -2,7 +2,6 @@
 title = "Tabs & columns"
 weight = 110
 group = "Components"
-icon = "tabs"
 terms = "tabs tab columns column panels horizontal content markdown nested"
 +++
 

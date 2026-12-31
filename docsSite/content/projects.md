@@ -2,7 +2,6 @@
 title = "Project pages"
 weight = 50
 group = "Configuration"
-icon = "projects"
 terms = "front matter portfolio order weights cover slug draft image page bundle card writing text summary"
 +++
 

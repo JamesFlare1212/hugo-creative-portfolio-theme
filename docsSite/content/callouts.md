@@ -2,7 +2,6 @@
 title = "Details & callouts"
 weight = 120
 group = "Components"
-icon = "note"
 terms = "details summary disclosure expand accordion note warning tip callout aside markdown"
 +++
 

@@ -2,7 +2,6 @@
 title = "Images & galleries"
 weight = 70
 group = "Components"
-icon = "image"
 terms = "figure image gallery columns mobile captions photos lightbox responsive thumbnail zoom"
 +++
 

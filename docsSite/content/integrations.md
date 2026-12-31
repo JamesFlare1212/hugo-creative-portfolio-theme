@@ -2,7 +2,6 @@
 title = "Integrations"
 weight = 60
 group = "Configuration"
-icon = "integration"
 terms = "artalk disqus comments analytics matomo umami google contact privacy server"
 +++
 

@@ -2,7 +2,6 @@
 title = "PDF & downloads"
 weight = 100
 group = "Components"
-icon = "file"
 terms = "document pdf pagination brochure pages previews avif download attachment link"
 +++
 

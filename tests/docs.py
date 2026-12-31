@@ -14,6 +14,8 @@ class Document(HTMLParser):
         self.url = urljoin(base, file.relative_to(root).as_posix())
         self.examples = 0
         self.sources = 0
+        self.classes = set()
+        self.scripts = set()
         self.feed(file.read_text())
         self.close()
         assert self.examples == self.sources, file
@@ -21,6 +23,9 @@ class Document(HTMLParser):
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         classes = attrs.get("class", "").split()
+        self.classes.update(classes)
+        if tag == "script" and "src" in attrs:
+            self.scripts.add(Path(attrs["src"]).name.split(".")[0])
         self.examples += "example" in classes
         self.sources += "source" in classes
         links = [attrs[key] for key in ("href", "src", "poster", "data-module") if key in attrs]
@@ -40,7 +45,10 @@ class Document(HTMLParser):
 
 
 for page in root.rglob("*.html"):
-    Document(page)
+    document = Document(page)
+    if root / "preview" not in page.parents and page.name == "index.html":
+        assert {"sidebar", "menu-toggle", "brand", "work"} <= document.classes, page
+        assert {"menu", "docs"} <= document.scripts, page
 
 for mode in ("grid", "classic"):
     preview = (root / "preview" / mode / "index.html").read_text()

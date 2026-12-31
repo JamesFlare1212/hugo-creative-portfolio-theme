@@ -2,7 +2,6 @@
 title = "Migration"
 weight = 20
 group = "Getting started"
-icon = "upgrade"
 terms = "upgrade v1 v2 legacy photoswipe bootstrap template overrides css"
 +++
 

@@ -2,7 +2,6 @@
 title = "Compare & carousel"
 weight = 80
 group = "Components"
-icon = "compare"
 terms = "compare before after slider drag carousel swipe slides scroll photos"
 +++
 

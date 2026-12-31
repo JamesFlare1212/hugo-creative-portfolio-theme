@@ -1,27 +1,10 @@
-const nav = document.querySelector('#doc-nav')
-const toggle = document.querySelector('.nav-switch')
 const search = document.querySelector('#search')
 const field = search.querySelector('input')
 const results = search.querySelector('.matches')
-const entries = [...nav.querySelectorAll('a')]
+const entries = [...document.querySelectorAll('#navigation [data-keywords]')]
 
-function menu(open) {
-  toggle.setAttribute('aria-expanded', open)
-  nav.classList.toggle('show', open)
-  document.querySelector('main').inert = open
-}
-
-matchMedia('(width < 820px)').addEventListener('change', () => menu(false))
-toggle.onclick = () => menu(!nav.classList.contains('show'))
-document.addEventListener('click', event => {
-  if (nav.classList.contains('show') && !toggle.contains(event.target) && !nav.contains(event.target)) menu(false)
-})
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && nav.classList.contains('show')) {
-    menu(false)
-    toggle.focus()
-  }
-  if (search.open || event.target.matches('input,textarea,select')) return
+  if (document.querySelector('dialog[open]') || event.target.matches('input,textarea,select')) return
   if (event.key === '/' || ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k')) {
     event.preventDefault()
     openSearch()
@@ -39,14 +22,13 @@ function filter() {
 }
 
 function openSearch() {
-  menu(false)
   field.value = ''
   filter()
   search.showModal()
   field.focus()
 }
 
-document.querySelector('.find').onclick = openSearch
+document.querySelector('.find')?.addEventListener('click', openSearch)
 field.oninput = filter
 search.addEventListener('click', event => {
   if (event.target === search) search.close()

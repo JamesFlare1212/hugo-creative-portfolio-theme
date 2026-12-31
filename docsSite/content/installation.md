@@ -2,7 +2,6 @@
 title = "Installation"
 weight = 10
 group = "Getting started"
-icon = "book"
 terms = "hugo git submodule getting started setup new site preview build deploy"
 +++
 

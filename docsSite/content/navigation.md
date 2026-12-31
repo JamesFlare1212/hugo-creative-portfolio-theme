@@ -2,7 +2,6 @@
 title = "Navigation"
 weight = 40
 group = "Configuration"
-icon = "navigation"
 terms = "home sidebar navlinks links logo copyright social contact about email formAction formspree"
 +++
 
@@ -36,6 +35,10 @@ title = "Studio North"
 ```
 
 A body in `content/_index.md` takes priority over `home = true`. Without either, the homepage lists all regular pages. Internal links use published paths. Missing pages are omitted. Use `external = true` for site-relative files outside Hugo’s content tree.
+
+## Group links by chapter
+
+Without `params.navlinks`, the theme lists top-level sections. This documentation site supplies [grouped links](https://github.com/JamesFlare1212/hugo-creative-portfolio-theme/blob/master/docsSite/layouts/_partials/section-links.html) through `layouts/_partials/section-links.html`. The theme still provides the sidebar and the mobile menu. Use `layouts/_partials/main-end.html` for previous and next links after the article.
 
 ## Profiles and contact
 

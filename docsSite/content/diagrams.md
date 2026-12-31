@@ -2,7 +2,6 @@
 title = "Diagrams"
 weight = 130
 group = "Components"
-icon = "diagram"
 terms = "mermaid pele flowchart sequence diagram markdown code block"
 +++
 
