@@ -1,0 +1,36 @@
+.pdf-document {
+  margin: 1.25rem auto;
+  border: 1px solid #d8dede;
+  color: var(--muted);
+  container-type: inline-size;
+}
+.pdf-document figcaption, .pdf-document a, .pdf-document .pdf-pager:not([hidden]) {
+  display: flex;
+  align-items: center;
+}
+.pdf-document figcaption {
+  background: var(--wash);
+  border-block-end: 1px solid #d8dede;
+  gap: .5rem;
+  padding: 0 .75rem;
+  font-size: .875rem;
+  line-height: 1.3;
+}
+.pdf-document svg { flex: none }
+.work .pdf-document a {
+  gap: .375rem;
+  min-height: 44px;
+  text-decoration: none;
+}
+.pdf-document .pdf-open { margin-inline-end: auto; font-weight: 600; color: var(--ink) }
+.work .pdf-document a:hover { text-decoration: underline }
+.pdf-pager { font-variant-numeric: tabular-nums; white-space: nowrap }
+.pdf-pager button { font-size: 1.5rem; width: 44px; min-height: 44px; padding: 0; color: var(--accent) }
+.pdf-pager button:disabled { opacity: .4; cursor: default }
+.pdf-pager button:enabled:hover { background: #0001 }
+.pdf-page img { display: block; width: 100%; background: white }
+@container (width < 28rem) {
+  .pdf-document figcaption { padding-inline: .625rem 0; gap: 0 }
+  .pdf-save { width: 44px; flex: none; justify-content: center }
+  .pdf-save span { display: none }
+}

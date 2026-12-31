@@ -22,10 +22,10 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 700;
   line-height: 1.2;
 }
-h1 { font-size: 3rem }
-h2 { font-size: 2.375rem }
-h3 { font-size: 2rem }
-h4 { font-size: 1.5rem }
+h1 { font-size: 2rem; text-wrap: balance }
+h2 { font-size: 1.5rem }
+h3 { font-size: 1.25rem }
+h4 { font-size: 1.125rem }
 h5 { font-size: 1rem }
 h6 { font-size: .875rem }
 p { margin-block: 8px; color: var(--muted) }
@@ -135,6 +135,8 @@ main:has(.portfolio) { background: transparent; padding: 31px 36px 30px }
   padding-inline: 40px;
   margin-inline: auto;
 }
+.work > :is(h2, h3, h4) { margin-block: 1.5rem .625rem }
+.work > :is(h2, h3) + :is(h3, h4) { margin-top: .75rem }
 .work blockquote { margin: 8px 0; padding: 2px 18px; border-inline-start: 5px solid var(--accent) }
 .work :is(ul, ol):not(.comments *) { margin: 8px 0 8px 1em; padding: 0; color: var(--muted) }
 .work ul > li:not(.comments *) { position: relative; list-style: none; margin-left: .1em }
@@ -206,8 +208,9 @@ main:has(.portfolio) { background: transparent; padding: 31px 36px 30px }
   main { padding: 0 16px 60px }
   main:has(.portfolio) { padding-top: 5px }
   .work, .contact, main > .social { padding-inline: 0 }
-  h1 { font-size: clamp(2rem, 11.5vw, 3rem) }
-  h2 { font-size: clamp(1.75rem, 9.5vw, 2.375rem) }
+  h1 { font-size: 1.75rem }
+  h2 { font-size: 1.375rem }
+  h3 { font-size: 1.1875rem }
 }
 @media (width < 768px) and (scripting: enabled) {
   .menu-toggle, .drawer button {

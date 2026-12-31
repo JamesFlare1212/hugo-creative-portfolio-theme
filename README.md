@@ -65,6 +65,16 @@ For a linked inline image, set `data-lightbox` on the link and give the image a 
 
 For trusted content that embeds native video, audio, PDFs or inline HTML, retain `markup.goldmark.renderer.unsafe = true` in the site config. Raw media markup stays intact by default. For legacy posts, [opt in to raw media optimization](docs/v2.md#legacy-html-media) with `params.optimizeRawMedia = true` or set `optimizeRawMedia` on individual pages.
 
+## PDF previews
+
+Put the PDF in the article's page bundle. For an inline preview, store one AVIF per page in a sibling directory named `previews/<filename without extension>/`. Use zero-padded names in reading order, such as `page-0001.avif` and `page-0002.avif`.
+
+```md
+{{< pdf src="process.pdf" title="Process booklet" >}}
+```
+
+The optional `page` parameter selects the initial page, starting at 1. Visitors can use the previous and next buttons or the arrow keys while the pager has focus. The preview and title open the original at the selected page. The download link always targets the complete PDF. Without scripts the initial page and original links remain available. If no preview images exist, the shortcode provides a link and an optional browser preview.
+
 ## Artalk
 
 ```toml

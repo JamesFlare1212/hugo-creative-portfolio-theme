@@ -9,7 +9,7 @@
   {{ if strings.Contains $content " data-lightbox>" }}
     {{ partial "lightbox.html" . }}
   {{ end }}
-  {{ if and $optimize (strings.Contains $content `data-pdf-preview`) }}{{ partial "script.html" "pdf" }}{{ end }}
+  {{ if or (.HasShortcode "pdf") (and $optimize (strings.Contains $content `data-pdf-preview`)) }}{{ partial "script.html" "pdf" }}{{ end }}
   {{ if strings.Contains $content `<figure class="diagram" data-pele>` }}
     {{ $license := resources.Get "lib/pele/LICENSE" | resources.Copy "js/pele-LICENSE.txt" }}
     {{ $license.Publish }}

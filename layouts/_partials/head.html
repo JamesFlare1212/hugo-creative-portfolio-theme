@@ -11,6 +11,11 @@
 {{ with $styles | resources.Concat "css/theme.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ .RelPermalink }}">
 {{ end }}
+{{ if .HasShortcode "pdf" }}
+  {{ with resources.Get "css/pdf.css" | minify | fingerprint }}
+    <link rel="stylesheet" href="{{ .RelPermalink }}">
+  {{ end }}
+{{ end }}
 {{ if fileExists "static/css/custom.css" }}<link rel="stylesheet" href="{{ "css/custom.css" | relURL }}">{{ end }}
 {{ if hugo.IsProduction }}
   {{ template "_internal/google_analytics.html" . }}

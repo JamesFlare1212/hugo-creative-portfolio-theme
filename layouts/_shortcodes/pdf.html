@@ -1,0 +1,42 @@
+{{- $src := .Get "src" -}}
+{{- $pdf := .Page.Resources.Get $src -}}
+{{- if not $pdf -}}
+  {{- errorf "PDF %q not found in page bundle at %s" $src .Position -}}
+{{- else -}}
+  {{- $name := path.BaseName $src -}}
+  {{- $title := .Get "title" | default (humanize $name) -}}
+  {{- $pages := .Page.Resources.Match (printf "previews/%s/page-*.avif" $name) -}}
+  {{- if not $pages -}}
+    <a class="pdf" data-pdf-preview href="{{ $pdf.RelPermalink }}">{{ $title }}</a>
+  {{- else -}}
+    {{- $page := int (.Get "page" | default 1) -}}
+    {{- if or (lt $page 1) (gt $page (len $pages)) -}}
+      {{- errorf "Invalid initial page %d for %s at %s" $page $src .Position -}}
+    {{- end -}}
+    {{- $first := index $pages (sub $page 1) -}}
+    {{- $urls := slice -}}
+    {{- range $pages }}{{ $urls = $urls | append .RelPermalink }}{{ end -}}
+    <figure class="pdf-document" aria-label="{{ $title }}"{{ if gt (len $pages) 1 }} data-pages="{{ $urls | jsonify }}"{{ end }}>
+      <figcaption>
+        <a class="pdf-open" href="{{ $pdf.RelPermalink }}#page={{ $page }}" target="_blank" rel="noopener" title="Open PDF in a new tab">
+          {{ $title }}
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 3H3v10h10v-3M8 2h6v6M14 2 7 9"/></svg>
+        </a>
+        {{- if gt (len $pages) 1 }}
+        <div class="pdf-pager" hidden>
+          <button type="button" aria-label="Previous page"{{ if eq $page 1 }} disabled{{ end }}>‹</button>
+          <span aria-live="polite">{{ $page }} / {{ len $pages }}</span>
+          <button type="button" aria-label="Next page"{{ if eq $page (len $pages) }} disabled{{ end }}>›</button>
+        </div>
+        {{- end }}
+        <a class="pdf-save" href="{{ $pdf.RelPermalink }}" download aria-label="Download {{ $title }} PDF">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 1v9m-4-4 4 4 4-4M2 10v4h12v-4"/></svg>
+          <span>Download</span>
+        </a>
+      </figcaption>
+      <a class="pdf-page" href="{{ $pdf.RelPermalink }}#page={{ $page }}" target="_blank" rel="noopener">
+        <img loading="lazy" decoding="async" src="{{ $first.RelPermalink }}" width="{{ $first.Width }}" height="{{ $first.Height }}" alt="Open {{ $title }} PDF, page {{ $page }}">
+      </a>
+    </figure>
+  {{- end -}}
+{{- end -}}
