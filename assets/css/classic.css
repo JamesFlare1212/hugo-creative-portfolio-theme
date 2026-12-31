@@ -1,0 +1,263 @@
+:root {
+  --ink: #000;
+  --muted: #555;
+  --wash: #f4f4f4;
+  --line: #000;
+  --sidebar: 25%;
+  --columns: 4;
+  font: 100%/1.55 Roboto, Helvetica, Arial, sans-serif;
+}
+[data-style=sea] { --sea: #379392; --accent: #286f6e }
+body {
+  display: grid;
+  grid-template-columns: var(--sidebar) minmax(0, 1fr);
+  margin: 0;
+  background: var(--wash);
+}
+a { text-decoration: none }
+a:hover { text-decoration: underline; text-decoration-thickness: auto }
+h1, h2, h3, h4, h5, h6 {
+  margin-block: 8px;
+  color: var(--ink);
+  font-weight: 700;
+  line-height: 1.2;
+}
+h1 { font-size: 3rem }
+h2 { font-size: 2.375rem }
+h3 { font-size: 2rem }
+h4 { font-size: 1.5rem }
+h5 { font-size: 1rem }
+h6 { font-size: .875rem }
+p { margin-block: 8px; color: var(--muted) }
+.sidebar { padding: 18px 18px 0 36px }
+.brand, .drawer-brand {
+  display: block;
+  margin: 8px 0;
+  color: var(--ink);
+  font: 700 1.5rem/1.2 Roboto, Helvetica, Arial, sans-serif;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.brand:hover, .drawer-brand:hover { text-decoration: underline dotted var(--accent) 1px }
+.drawer-brand { display: none }
+.intro { font-size: .875rem }
+.sidebar nav { margin: 8px 0 12px; padding-inline-start: 25.6px }
+.sidebar nav a {
+  display: block;
+  position: relative;
+  width: fit-content;
+  color: var(--muted);
+  padding-bottom: 5px;
+}
+.sidebar nav a::before, .work ul > li:not(.comments *)::before {
+  content: "";
+  position: absolute;
+  left: -11px;
+  top: .53em;
+  width: .36em;
+  height: .36em;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(-45deg);
+}
+.sidebar nav a[aria-current] { font-weight: bold }
+.sidebar nav a:is([aria-current], :hover) { color: var(--accent); text-decoration: none }
+.social { display: flex; flex-wrap: wrap; gap: 10px 15px; margin: 0 0 8px; padding-bottom: 10px }
+.social a {
+  display: grid;
+  place-items: center;
+  min-width: 40px;
+  min-height: 40px;
+  font-size: .9375rem;
+  border: 1px solid currentColor;
+  border-radius: 20px;
+  padding-inline: 8px;
+  color: var(--muted);
+}
+.social a svg { width: 16px; height: 16px }
+.social a:is(:hover, :focus-visible) { color: white; background: var(--accent) }
+.sidebar footer { font-size: .8125rem; color: var(--muted) }
+.sidebar footer div { margin-bottom: 10px }
+.sidebar footer a { color: color-mix(in srgb, var(--sea) 62%, black) }
+main {
+  min-width: 0;
+  padding: 26px 21px 60px;
+  min-height: 100vh;
+  background: #fff;
+}
+main:has(.portfolio) { background: transparent; padding: 31px 36px 30px }
+.portfolio {
+  --gap: 30px;
+  --stride: calc((100% + var(--gap)) / var(--columns));
+  display: flex;
+  flex-wrap: wrap;
+  position: relative;
+  gap: var(--gap);
+  align-items: start;
+}
+.stacked .project {
+  position: absolute;
+  top: var(--top);
+  inset-inline-start: calc(var(--column) * var(--stride));
+}
+.project {
+  width: calc(var(--stride) - var(--gap));
+  min-width: 0;
+  background: white;
+  box-shadow: 0 0 5px #ccc;
+  transition: box-shadow .2s;
+}
+.project:hover { box-shadow: 0 0 5px #999 }
+.cover { display: block; position: relative; min-height: 100px; background: #ccc }
+.cover img { margin-inline: auto }
+.cover::before, .cover::after {
+  content: "";
+  position: absolute;
+  opacity: 0;
+  transition: opacity .2s;
+}
+.cover::before { inset: 0; background: #fff }
+.cover::after {
+  left: 50%;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  border: solid #555;
+  border-width: 0 4px 4px 0;
+  transform: translate(-66%, -50%) rotate(-45deg);
+}
+.project a:is(:hover, :focus-visible) .cover::before { opacity: .8 }
+.project:not(.image-only) a:is(:hover, :focus-visible) .cover::after { opacity: .7 }
+.project-text { padding: 15px 20px }
+.project h2 { margin: 0; font-size: 1rem; line-height: 1.5; text-transform: uppercase; letter-spacing: .1em }
+.project p { margin: 8px 0 0; font-size: .875rem }
+.project h2:hover { text-decoration: underline dotted var(--accent) 1px }
+.work, .contact, main > .social {
+  width: calc(200% / 3);
+  padding-inline: 40px;
+  margin-inline: auto;
+}
+.work blockquote { margin: 8px 0; padding: 2px 18px; border-inline-start: 5px solid var(--accent) }
+.work :is(ul, ol):not(.comments *) { margin: 8px 0 8px 1em; padding: 0; color: var(--muted) }
+.work ul > li:not(.comments *) { position: relative; list-style: none; margin-left: .1em }
+.work ul > li:not(.comments *)::before { color: var(--accent) }
+.work table { width: 100%; color: var(--muted) }
+.work :is(table, details, summary) { margin-block: 8px }
+.work td, .work th { padding: 3px 10px }
+.work th { color: var(--ink) }
+.work summary { color: inherit; padding: 0 }
+.optimized-media :where(video, audio) { max-width: 768px; margin: 8px auto }
+.work-figure, .gallery { margin: 0 auto }
+.work a:not([data-lightbox]) { text-decoration: underline }
+.work-figure figcaption { margin-block: 8px; color: var(--muted); text-align: center }
+.gallery {
+  --tile: 33.333333%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  max-width: 768px;
+}
+.gallery .work-figure {
+  flex: 0 0 calc(var(--tile) - 6px);
+  min-width: 0;
+  margin: 3px;
+  aspect-ratio: 1;
+  position: relative;
+  overflow: hidden;
+}
+.gallery .work-figure > a { position: absolute; inset: 0 }
+.gallery .work-figure img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s }
+.gallery .work-figure:is(:hover, :focus-within) img { transform: scale(1.05); opacity: 1 }
+.gallery .work-figure:focus-within { outline: 3px solid var(--accent) }
+.gallery figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  margin: 0;
+  padding: 11px 3px;
+  font-size: .75rem;
+  font-weight: bold;
+  background: #ffffffbf;
+  pointer-events: none;
+  transform: translateY(100%);
+  transition: transform .3s;
+}
+.gallery figcaption a { pointer-events: auto }
+.gallery figure:is(:hover, :focus-within) figcaption { transform: none }
+@media (width < 1200px) {
+  :root { --columns: 3 }
+  .work, .contact, main > .social { width: 100%; padding-inline: 20px }
+}
+@media (width < 992px) {
+  :root { --columns: 2; --sidebar: calc(100% / 3) }
+  .sidebar { padding-right: 1.7em }
+}
+@media (width < 768px) {
+  :root { --columns: 1 }
+  html, body { overflow-x: clip }
+  body { display: block }
+  body:not(:has(.portfolio)) { background: white }
+  .sidebar { padding: 26px 36px 20px }
+  .masthead { display: flex; flex-wrap: wrap; align-items: start }
+  .brand { margin: 10px 0 8px auto; font-size: 1.125rem }
+  main { padding: 0 16px 60px }
+  main:has(.portfolio) { padding-top: 5px }
+  .work, .contact, main > .social { padding-inline: 0 }
+  h1 { font-size: clamp(2rem, 11.5vw, 3rem) }
+  h2 { font-size: clamp(1.75rem, 9.5vw, 2.375rem) }
+}
+@media (width < 768px) and (scripting: enabled) {
+  .menu-toggle, .drawer button {
+    display: flex;
+    order: -1;
+    flex-direction: row-reverse;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 12px;
+    color: var(--accent);
+    border: 1px solid currentColor;
+  }
+  .menu-toggle svg { width: 16px; height: 16px; margin-left: 5px }
+  .menu-toggle:is(:hover, :focus-visible, [aria-expanded=true]) { background: var(--accent); color: white; border-color: var(--accent) }
+  .drawer-brand { display: block; font-size: min(5vw, 1.5rem) }
+  .sidebar:has([aria-expanded=false]) > #navigation { display: none }
+  .drawer {
+    inset: 0 auto 0 0;
+    margin: 0;
+    padding: 0;
+    width: 50%;
+    height: 100%;
+    max-height: none;
+    overflow: visible;
+    border: none;
+    background: var(--wash);
+    color: var(--ink);
+  }
+  .drawer::backdrop { background: rgb(0 0 0 / .12) }
+  .drawer button {
+    position: absolute;
+    left: calc(100% + min(7vw, 36px));
+    width: max-content;
+    white-space: nowrap;
+    top: 26px;
+    flex-direction: row;
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+    min-height: 44px;
+  }
+  .drawer #navigation {
+    height: 100%;
+    padding: 18px min(3vw, 27px) 30px min(5vw, 36px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  html:has(.drawer[open]) { overflow: hidden }
+  body:has(.drawer[open]) .masthead { visibility: hidden }
+  body:has(.drawer[open]) main { transform: translateX(50vw) }
+  main { transition: transform .25s ease-out }
+}
+@media (width < 520px) { .gallery { --tile: 50% } }
+@media (width < 480px) { .gallery { --tile: 100% } }
+@media (prefers-reduced-motion: reduce) {
+  .project, .cover::before, .cover::after, main, .masthead, .gallery figcaption, .gallery .work-figure img { transition: none }
+}

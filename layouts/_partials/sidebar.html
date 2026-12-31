@@ -1,17 +1,29 @@
 {{ $home := partial "home-page.html" . }}
+{{ $classic := eq site.Params.layoutstyle "classic" }}
 <header class="sidebar">
   <div class="masthead">
     <a class="brand" href="{{ $home.RelPermalink }}">
+      {{ if not $classic }}
       <svg viewBox="0 0 44 24" width="44" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.4">
         <path d="M2 9Q7 1 12 6T22 6T32 6T42 6M2 18Q7 10 12 15T22 15T32 15T42 15"/>
       </svg>
+      {{ end }}
       {{ site.Title }}
     </a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="navigation">
-      Menu <svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M1 6h18M1 14h18"/></svg>
+      Menu <svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.7" aria-hidden="true">{{ if $classic }}<path d="M1 3h18M1 8h11M1 13h18M1 18h14"/>{{ else }}<path d="M1 6h18M1 14h18"/>{{ end }}</svg>
     </button>
   </div>
+  {{ if $classic }}
+  <dialog class="drawer" aria-label="Menu">
+    <button type="button" autofocus>
+      <svg width="16" height="16" viewBox="0 0 20 20" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m3 3 14 14M3 17 17 3"/></svg>
+      Close
+    </button>
+  </dialog>
+  {{ end }}
   <div id="navigation">
+    {{ if $classic }}<a href="{{ $home.RelPermalink }}" class="drawer-brand">{{ site.Title }}</a>{{ end }}
     <div class="intro">{{ range site.Params.sidebarabout }}<p>{{ . | safeHTML }}</p>{{ end }}</div>
     <nav aria-label="Main">
       {{ range site.Params.navlinks }}

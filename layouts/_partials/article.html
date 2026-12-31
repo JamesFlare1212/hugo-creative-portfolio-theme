@@ -1,6 +1,6 @@
 {{ $optimize := .Param "optimizeRawMedia" }}
 <article class="work{{ if $optimize }} optimized-media{{ end }}">
-  <h1>{{ .Title }}</h1>
+  <h1>{{ partial "title.html" . }}</h1>
   {{ $content := partial "media/content.html" . }}
   {{ $content | safeHTML }}
   {{ if and .IsPage (not (.HasShortcode "comments")) }}

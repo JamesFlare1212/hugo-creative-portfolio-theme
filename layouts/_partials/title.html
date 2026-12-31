@@ -1,0 +1,7 @@
+{{- if eq site.Params.layoutstyle "classic" -}}
+  {{- range $i, $part := split .Title "/" -}}
+    {{- if $i }}/<wbr>{{ end -}}{{ $part }}
+  {{- end -}}
+{{- else -}}
+  {{ .Title }}
+{{- end -}}

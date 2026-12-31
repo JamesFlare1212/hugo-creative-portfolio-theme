@@ -1,6 +1,6 @@
 # Creative Portfolio v2
 
-A Hugo theme for artwork, process journals and writing. The example uses the Sea palette. Projects follow Hugo's page order, with a responsive grid and a sidebar that becomes a menu on small screens.
+A Hugo theme for artwork, process journals and writing. The example uses the Sea palette. Projects follow Hugo’s page order. Choose the default grid or the classic card layout. The sidebar becomes a menu on small screens.
 
 ![Example portfolio](images/screenshot.png)
 
@@ -15,6 +15,20 @@ hugo server --source exampleSite
 For an existing site, place this checkout at `themes/hugo-creative-portfolio-theme` and set `theme = "hugo-creative-portfolio-theme"` in `hugo.toml`. If copying the [example configuration](exampleSite/hugo.toml), remove its checkout-only `themesDir` and replace `theme = "."` with your installed theme name. Hugo Pipes builds the CSS and JavaScript. No Node installation or CDN is required for a normal build.
 
 Read the [upgrade and verification guide](docs/v2.md) before switching an existing installation.
+
+## Layout
+
+Leave `params.layoutStyle` unset for the default grid. To keep the original Creative Portfolio appearance when upgrading, add these keys to the site's existing parameters.
+
+```toml
+[params]
+  layoutStyle = "classic"
+  style = "sea"
+```
+
+The layout and color palette are independent. Classic uses white cards, full descriptions, uppercase headings, a sliding mobile menu and square gallery thumbnails. Original images open at their own aspect ratio. A small inline script packs cards into the shortest column as the page arrives. With scripts disabled, cards flow in reading order and the mobile navigation stays visible.
+
+Preview classic mode from this checkout with `HUGO_PARAMS_LAYOUTSTYLE=classic hugo server --source exampleSite`.
 
 ## Site settings
 
@@ -41,7 +55,13 @@ Ink on **cotton paper**.
 {{< /details >}}
 ```
 
-An optional `link` on a figure selects the full-size image. `gallery dir="photos"` reads a static directory. Legacy `load-photoswipe` and `load-photoswipe-theme` calls can stay in the source. Figures link to originals even with JavaScript disabled.
+An optional `link` on a figure selects the full-size image. `gallery dir="photos"` reads a static directory. Legacy `load-photoswipe` and `load-photoswipe-theme` calls can stay in the source. Figures link to originals even with JavaScript disabled. Inside the viewer, use the arrow buttons, arrow keys or a horizontal swipe to change images. Zoom lets you pan the image. Escape closes the viewer and focuses the thumbnail.
+
+For a linked inline image, set `data-lightbox` on the link and give the image a meaningful `alt`. Enable raw HTML only for trusted content.
+
+```html
+<a href="certificate.avif" data-lightbox><img src="certificate.avif" width="150" alt="Printmaking workshop certificate"></a>
+```
 
 For trusted content that embeds native video, audio, PDFs or inline HTML, retain `markup.goldmark.renderer.unsafe = true` in the site config. Raw media markup stays intact by default. For legacy posts, [opt in to raw media optimization](docs/v2.md#legacy-html-media) with `params.optimizeRawMedia = true` or set `optimizeRawMedia` on individual pages.
 

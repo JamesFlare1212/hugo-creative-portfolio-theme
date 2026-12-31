@@ -1,7 +1,12 @@
 {{ with site.Params.social }}
 <div class="social">
-  {{ range $service, $url := . }}
-    {{ if $url }}
+  {{ $services := slice }}
+  {{ range $name, $_ := . }}{{ $services = $services | append $name }}{{ end }}
+  {{ if eq site.Params.layoutstyle "classic" }}
+    {{ $services = union (slice "instagram" "email" "linkedin") $services }}
+  {{ end }}
+  {{ range $service := $services }}
+    {{ with $url := index site.Params.social $service }}
     {{ $name := humanize $service }}
     <a href="{{ cond (eq $service "email") (printf "mailto:%s" $url) $url }}" rel="me" aria-label="{{ $name }}" title="{{ $name }}">
       {{ if in (slice "email" "instagram" "linkedin") $service }}

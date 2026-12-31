@@ -5,7 +5,8 @@
 <link rel="canonical" href="{{ if .IsHome }}{{ (partial "home-page.html" .).Permalink }}{{ else }}{{ .Permalink }}{{ end }}">
 {{ with .OutputFormats.Get "RSS" }}<link rel="alternate" href="{{ .RelPermalink }}" type="{{ .MediaType.Type }}" title="{{ site.Title }}">{{ end }}
 {{ if fileExists "static/img/favicon.png" }}<link rel="icon" href="{{ "img/favicon.png" | relURL }}">{{ end }}
-{{ $styles := slice (resources.Get "css/portfolio.css") }}
+{{ $layout := cond (eq site.Params.layoutstyle "classic") "css/classic.css" "css/portfolio.css" }}
+{{ $styles := slice (resources.Get "css/base.css") (resources.Get $layout) }}
 {{ with resources.Get "css/custom.css" }}{{ $styles = $styles | append . }}{{ end }}
 {{ with $styles | resources.Concat "css/theme.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ .RelPermalink }}">
