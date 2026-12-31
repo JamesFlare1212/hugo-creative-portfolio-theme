@@ -1,6 +1,21 @@
+{{- partial "validate.html" (dict "sc" . "patterns" (dict "inline" "^(true|false)$" "size" `^[1-9]\d*x[1-9]\d*$`)) -}}
 {{- $src := .Get "src" -}}
 {{- if not $src -}}
   {{- $link := .Get "link" -}}
+  {{- if not $link }}{{ errorf "figure requires src or link at %s" .Position }}{{ end -}}
   {{- $src = printf "%s%s%s" (strings.TrimSuffix (path.Ext $link) $link) (.Get "thumb" | default "") (path.Ext $link) -}}
 {{- end -}}
-{{- partial "media/figure.html" (merge .Params (dict "page" .Page "src" $src)) -}}
+{{- if and .Parent (eq .Parent.Name "carousel") -}}
+  {{- if eq (string (.Get "inline")) "true" }}{{ errorf "carousel requires block figures at %s" .Position }}{{ end -}}
+  {{- .Parent.Store.Add "count" 1 -}}
+{{- end -}}
+{{- if eq (string (.Get "inline")) "true" -}}
+  {{- $width := strings.TrimSuffix "px" (string (.Get "width" | default "")) -}}
+  {{- if and $width (not (findRE `^[1-9]\d*$` $width)) }}{{ errorf "inline figure expects a pixel width at %s" .Position }}{{ end -}}
+  {{- $alt := .Get "alt" -}}
+  {{- if not $alt }}{{ errorf "inline figure requires alt at %s" .Position }}{{ end -}}
+  {{- $link := partial "media/resolve.html" (dict "page" .Page "src" (or (.Get "link") $src)) -}}
+  <a href="{{ $link.src }}" data-lightbox>{{ partial "media/image.html" (dict "page" .Page "src" $src "alt" $alt "size" (.Get "size") "inlineWidth" $width) }}</a>
+{{- else -}}
+  {{- partial "media/figure.html" (merge .Params (dict "page" .Page "src" $src)) -}}
+{{- end -}}

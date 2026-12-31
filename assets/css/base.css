@@ -96,3 +96,34 @@ html:has(.viewer[open]) { overflow: hidden }
 [data-pdf-preview] + button { margin-left: 1rem; color: var(--accent); background: var(--wash); padding-block: .5rem }
 .diagram > div { text-align: center; line-height: 1 }
 .diagram svg.pele { vertical-align: top; text-align: start }
+.media-player { margin: 1.5rem auto }
+.media-player :is(audio, video) { display: block; width: 100%; margin: 0 }
+.media-player audio { height: 54px }
+.media-player video {
+  height: auto;
+  margin-inline: auto;
+  object-fit: contain;
+  background: #12252b;
+}
+.media-player figcaption { margin-top: .5rem; color: var(--muted); text-align: center }
+.work iframe:is([src*="youtube.com/embed/"], [src*="youtube-nocookie.com/embed/"], [src*="player.vimeo.com/video/"]) {
+  display: block;
+  width: 100%;
+  margin: 0;
+  aspect-ratio: 16 / 9;
+  border: 0;
+}
+.work .gallery[data-columns] {
+  --count: min(var(--gallery-columns), var(--gallery-limit, 6));
+  --tile: calc(100% / var(--count));
+  grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+}
+.gallery[data-layout=grid] .work-figure { aspect-ratio: var(--gallery-ratio, 1) }
+.gallery[data-layout=grid] .work-figure > a { height: 100% }
+.gallery[data-layout=grid] .work-figure img { height: 100%; object-fit: cover }
+@media (width < 48rem) {
+  .work .gallery[data-columns] { --gallery-limit: 2 }
+}
+@media (width < 30rem) {
+  .work .gallery[data-columns] { --gallery-limit: 1 }
+}

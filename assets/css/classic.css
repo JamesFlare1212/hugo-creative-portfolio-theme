@@ -268,3 +268,8 @@ main:has(.portfolio) { background: transparent; padding: 31px 36px 30px }
 @media (prefers-reduced-motion: reduce) {
   .project, .cover::before, .cover::after, main, .masthead, .gallery figcaption, .gallery .work-figure img { transition: none }
 }
+.media-player { max-width: 768px; margin: 8px auto }
+.gallery[data-layout=natural] .work-figure { aspect-ratio: auto; align-self: flex-start; overflow: visible }
+.gallery[data-layout=natural] .work-figure > a { position: static; overflow: hidden }
+.gallery[data-layout=natural] img { height: auto }
+.gallery[data-layout=natural] figcaption { position: static; padding-block: .5rem; transform: none }

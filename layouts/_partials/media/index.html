@@ -1,6 +1,6 @@
 {{- $index := newScratch -}}
 {{- range .Pages -}}
-  {{- range .Resources.ByType "image" -}}
+  {{- range .Resources -}}
     {{- $index.Set .RelPermalink . -}}
   {{- end -}}
 {{- end -}}

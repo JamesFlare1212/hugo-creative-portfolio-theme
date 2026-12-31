@@ -1,0 +1,18 @@
+{{- partial "validate.html" (dict "sc" . "required" (slice "before" "after") "allowed" (slice "beforeAlt" "afterAlt" "beforeLabel" "afterLabel" "label") "patterns" (dict "ratio" "^[1-9][0-9]*[:/][1-9][0-9]*$")) -}}
+{{- $ratio := "4/3" -}}
+{{- with (partial "media/resolve.html" (dict "page" .Page "src" (.Get "before"))).resource -}}
+  {{- if and (eq .ResourceType "image") (ne .MediaType.SubType "svg") }}{{ $ratio = printf "%d/%d" .Width .Height }}{{ end -}}
+{{- end -}}
+{{- with .Get "ratio" }}{{ $ratio = replace . ":" "/" }}{{ end -}}
+<div class="compare" style="--ratio:{{ $ratio | safeCSS }}" role="group" aria-label="{{ .Get "label" | default "Image comparison" }}">
+  {{- range slice "before" "after" }}
+    {{- $label := $.Get (print . "Label") | default (humanize .) -}}
+    {{- $src := $.Get . -}}
+    {{- $url := partial "media/file.html" (dict "sc" $ "src" $src) -}}
+    <figure>
+      {{ partial "media/image.html" (dict "page" $.Page "src" $src "alt" (or ($.Get (print . "Alt")) $label)) }}
+      <figcaption><a href="{{ $url }}">{{ $label }}</a></figcaption>
+    </figure>
+  {{- end }}
+  <input type="range" min="0" max="100" value="50" aria-label="Comparison split" hidden>
+</div>

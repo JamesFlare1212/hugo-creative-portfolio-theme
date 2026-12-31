@@ -12,7 +12,6 @@ A letterhead and a business card share the same visual language. The difference 
   {{< figure src="img/portfolio/a4-paper.jpg" caption="Letterhead" >}}
   {{< figure src="img/portfolio/business-card.jpg" caption="Business card" >}}
 {{< /gallery >}}
-{{< load-photoswipe >}}
 
 ## Print process
 

@@ -1,0 +1,12 @@
+{{- if not (and .Parent (eq .Parent.Name "tabs")) -}}
+  {{- errorf "tab must be inside tabs at %s" .Position -}}
+{{- else -}}
+  {{- $title := or (.Get "title") (.Get 0) -}}
+  {{- if not $title }}{{ errorf "tab requires a title at %s" .Position }}{{ end -}}
+  {{- .Page.Store.Add "tabCount" 1 -}}
+  {{- $id := printf "work-tab-%d" (.Page.Store.Get "tabCount") -}}
+  {{- .Parent.Store.Add "tabs" (slice (dict "title" $title "id" $id)) -}}
+  <section class="tab-panel" id="{{ $id }}">
+    {{ partial "shortcode-body.html" (dict "sc" . "body" .InnerDeindent) }}
+  </section>
+{{- end -}}

@@ -1,0 +1,14 @@
+{{- $src := .src -}}
+{{- $url := urls.Parse $src -}}
+{{- $file := partial "media/resolve.html" (dict "page" .sc.Page "src" $src) -}}
+{{- if or $url.IsAbs $url.Host -}}
+  {{- if not (in (slice "http" "https" "") $url.Scheme) -}}
+    {{- errorf "Unsupported media URL %q at %s" $src .sc.Position -}}
+  {{- end -}}
+{{- else if not $file.resource -}}
+  {{- $path := strings.TrimPrefix "/" (strings.TrimPrefix (relURL "") $url.Path) -}}
+  {{- if not (or (strings.HasPrefix $src "/") (fileExists (path.Join "static" $path))) -}}
+    {{- errorf "Cannot find %q at %s" $src .sc.Position -}}
+  {{- end -}}
+{{- end -}}
+{{- return $file.src -}}

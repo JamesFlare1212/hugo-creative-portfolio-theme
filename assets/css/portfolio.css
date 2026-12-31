@@ -113,3 +113,5 @@ main { padding: var(--gutter); min-width: 0 }
   .project h2 { font-size: 1.4rem }
   .work > .gallery, .work > .gallery:has(> figure:nth-of-type(4):last-of-type) { grid-template-columns: minmax(0,1fr); gap: 1.5rem }
 }
+.gallery[data-layout=grid] .work-figure { aspect-ratio: auto }
+.gallery[data-layout=grid] .work-figure > a { height: auto; aspect-ratio: var(--gallery-ratio, 1) }

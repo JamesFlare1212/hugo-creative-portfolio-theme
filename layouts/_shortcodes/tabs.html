@@ -1,0 +1,11 @@
+{{- partial "validate.html" (dict "sc" . "allowed" (slice "label")) -}}
+{{- $tabs := .Store.Get "tabs" -}}
+{{- if not $tabs }}{{ errorf "tabs requires tab children at %s" .Position }}{{ end -}}
+<div class="tabs">
+  <div class="tab-list" aria-label="{{ .Get "label" | default "Sections" }}">
+    {{- range $tabs }}
+      <a href="#{{ .id }}" id="{{ .id }}-label">{{ .title }}</a>
+    {{- end }}
+  </div>
+  {{ .Inner }}
+</div>

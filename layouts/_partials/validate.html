@@ -1,0 +1,20 @@
+{{- $sc := .sc -}}
+{{- $params := $sc.Params -}}
+{{- if and $params (not $sc.IsNamedParams) -}}
+  {{- errorf "%s expects named parameters at %s" $sc.Name $sc.Position -}}
+{{- else -}}
+  {{- range .required -}}
+    {{- if not (strings.TrimSpace (string ($sc.Get . | default ""))) -}}
+      {{- errorf "%s requires %q at %s" $sc.Name . $sc.Position -}}
+    {{- end -}}
+  {{- end -}}
+  {{- range $name, $value := $params -}}
+    {{- if $pattern := index (default dict $.patterns) $name -}}
+      {{- if not (findRE $pattern (string $value)) -}}
+        {{- errorf "%s has invalid %s=%q at %s" $sc.Name $name (string $value) $sc.Position -}}
+      {{- end -}}
+    {{- else if and $.allowed (not (in $.allowed $name)) (not (in $.required $name)) -}}
+      {{- errorf "%s has unknown parameter %q at %s" $sc.Name $name $sc.Position -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}

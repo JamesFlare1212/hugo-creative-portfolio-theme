@@ -1,0 +1,3 @@
+{{- partial "validate.html" (dict "sc" . "required" (slice "src") "allowed" (slice "title")) -}}
+{{- $src := partial "media/file.html" (dict "sc" . "src" (.Get "src")) -}}
+<a class="download" href="{{ $src }}" download>{{ .Get "title" | default (path.Base (urls.Parse $src).Path) }}</a>

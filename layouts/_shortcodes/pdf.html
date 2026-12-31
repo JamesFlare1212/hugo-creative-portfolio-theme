@@ -1,3 +1,4 @@
+{{- partial "validate.html" (dict "sc" . "required" (slice "src") "allowed" (slice "title") "patterns" (dict "page" "^[1-9][0-9]*$" "src" "(?i)[.]pdf$")) -}}
 {{- $src := .Get "src" -}}
 {{- $pdf := .Page.Resources.Get $src -}}
 {{- if not $pdf -}}
@@ -7,7 +8,7 @@
   {{- $title := .Get "title" | default (humanize $name) -}}
   {{- $pages := .Page.Resources.Match (printf "previews/%s/page-*.avif" $name) -}}
   {{- if not $pages -}}
-    <a class="pdf" data-pdf-preview href="{{ $pdf.RelPermalink }}">{{ $title }}</a>
+    <a class="pdf" data-pdf-preview href="{{ $pdf.RelPermalink }}{{ with .Get "page" }}#page={{ . }}{{ end }}">{{ $title }}</a>
   {{- else -}}
     {{- $page := int (.Get "page" | default 1) -}}
     {{- if or (lt $page 1) (gt $page (len $pages)) -}}

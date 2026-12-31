@@ -1,0 +1,96 @@
+.work-columns, .carousel, .compare, .tabs { margin: 1.5rem auto }
+.work .carousel { max-width: 100% }
+.work-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: 1.5rem }
+.work-column { min-width: 0 }
+.callout { margin-block: 1.5rem; padding: 1rem; border-inline-start: 4px solid var(--accent); background: var(--wash) }
+.callout[data-type=tip] { border-color: #26834f }
+.callout[data-type=warning] { border-color: #ac570e }
+.callout > :last-child, .work-column > :last-child { margin-bottom: 0 }
+.work-column > :first-child { margin-top: 0 }
+.tab-list { display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--wash) }
+.work .tab-list a { text-decoration: none; padding: .6rem 1rem; min-height: 44px; border-bottom: 3px solid transparent; color: var(--muted) }
+.work .tab-list a[aria-selected=true], .work .tabs:not(:has(> :target)) > .tab-list:not([role]) a:first-child { border-color: currentColor; color: var(--accent); font-weight: bold }
+.tab-list a:hover, .slide-controls button[aria-disabled=false]:hover { background: var(--wash) }
+.tabs:not(:has([role=tablist])) > .tab-panel:not(:first-of-type, :target),
+.tabs:not(:has([role=tablist])):has(> .tab-panel:target) > .tab-panel:not(:target) { display: none }
+.tab-panel { padding-block: .75rem }
+.tab-panel > :first-child { margin-top: 0 }
+.tab-panel > :last-child { margin-bottom: 0 }
+.compare { --split: 50%; display: grid; position: relative; width: min(100%, 75vh * var(--ratio)) }
+.compare figure { grid-area: 1/1; margin: 0; min-width: 0 }
+.compare img { display: block; width: 100%; height: auto; aspect-ratio: var(--ratio); object-fit: cover }
+.compare figure:first-child img { clip-path: inset(0 calc(100% - var(--split)) 0 0) }
+.compare figure + figure img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  clip-path: inset(0 0 0 var(--split));
+}
+.compare figcaption {
+  position: absolute;
+  bottom: .5rem;
+  left: .5rem;
+  padding: .4rem .7rem;
+  max-width: 42%;
+  background: white;
+  z-index: 1;
+}
+.compare figure + figure figcaption { left: auto; right: .5rem }
+.compare::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: clamp(0px, var(--split), 100% - 2px);
+  width: 2px;
+  background: white;
+  box-shadow: 0 0 4px #0008;
+  pointer-events: none;
+}
+.compare:has(input:not([hidden]))::before {
+  content: "↔";
+  position: absolute;
+  top: 50%;
+  left: clamp(22px, var(--split), 100% - 22px);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 2px solid white;
+  background: var(--accent);
+  color: white;
+  font: bold 24px/40px system-ui;
+  text-align: center;
+  width: 40px;
+  pointer-events: none;
+  z-index: 1;
+}
+.compare input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  appearance: none;
+  background: transparent;
+  cursor: ew-resize;
+  direction: ltr;
+}
+.compare input::-webkit-slider-thumb { appearance: none; width: 1px; height: 100% }
+.compare input::-moz-range-thumb { border: 0; width: 1px; height: 100%; background: transparent }
+@media (scripting: none) {
+  .compare { width: 100%; grid-template-columns: 1fr 1fr; gap: 1rem }
+  .compare figure { grid-area: auto }
+  .compare figure:first-child img, .compare figure + figure img { position: static; height: auto; aspect-ratio: auto; clip-path: none; object-fit: contain }
+  .compare figcaption { position: static; max-width: none; padding: .5rem 0 }
+  .compare::after { display: none }
+}
+.slides { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain }
+.slides > .work-figure { flex: 0 0 100%; margin: 0; scroll-snap-align: start; align-self: center }
+.slides > .work-figure:focus-within { outline: 3px solid var(--accent); outline-offset: -3px }
+.slides img { max-height: 75vh; object-fit: contain }
+.slide-controls:not([hidden]) { display: flex; justify-content: center; gap: 1rem; align-items: center; font-variant-numeric: tabular-nums }
+.slide-controls button { padding: 0; width: 44px; height: 44px; color: var(--accent); font-size: 1.6rem }
+.slide-controls button[aria-disabled=true] { opacity: .4; cursor: default }
+@media (scripting: enabled) {
+  .carousel:has(.slide-controls[hidden]) { padding-bottom: 44px }
+}

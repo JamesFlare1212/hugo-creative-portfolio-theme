@@ -1,0 +1,2 @@
+{{- if not (.Store.Get "count") }}{{ errorf "columns requires column children at %s" .Position }}{{ end -}}
+<div class="work-columns">{{ .Inner }}</div>

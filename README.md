@@ -38,6 +38,10 @@ Preview classic mode from this checkout with `HUGO_PARAMS_LAYOUTSTYLE=classic hu
 - Put a favicon at `static/img/favicon.png`. Add CSS at `assets/css/custom.css` to include it in the fingerprinted stylesheet. A legacy `static/css/custom.css` is linked separately. Add site-only head elements in `layouts/_partials/head-extra.html`.
 - Production analytics support Hugo's `services.googleAnalytics.id`, `params.analytics.matomo` (`url`, `id`, optional `domain` and `hash`), and `params.analytics.umami` (`src` and `websiteID`). Keep tracking identifiers in the site's configuration.
 
+## Shortcodes
+
+See the [shortcode reference](docs/shortcodes.md) for images, players, PDF previews, downloads, tabs, columns, callouts, before-and-after comparisons, carousels, hosted video, diagrams and comments. The [component examples](exampleSite/content/components/index.md) are available at `/components/` when running the example site. Use `bash tests/shortcodes.sh` to exercise both layouts.
+
 ## Projects and media
 
 Use page bundles such as `content/portfolio/poster/index.md`. Keep existing slugs, weights, dates and paths. Set `image` to a bundle filename or site-relative asset path. Omit it for writing. Cards use `description` or the Hugo summary. Set `showonlyimage = true` to reveal the text on hover or keyboard focus on devices with hover.
@@ -55,15 +59,9 @@ Ink on **cotton paper**.
 {{< /details >}}
 ```
 
-An optional `link` on a figure selects the full-size image. `gallery dir="photos"` reads a static directory. Legacy `load-photoswipe` and `load-photoswipe-theme` calls can stay in the source. Figures link to originals even with JavaScript disabled. Inside the viewer, use the arrow buttons, arrow keys or a horizontal swipe to change images. Zoom lets you pan the image. Escape closes the viewer and focuses the thumbnail.
+An optional `link` on a figure selects the full-size image. `gallery dir="photos"` reads a static directory. The viewer loads automatically. Figures link to originals even with JavaScript disabled. Inside the viewer, use the arrow buttons, arrow keys or a horizontal swipe to change images. Zoom lets you pan the image. Escape closes the viewer and focuses the thumbnail.
 
-For a linked inline image, set `data-lightbox` on the link and give the image a meaningful `alt`. Enable raw HTML only for trusted content.
-
-```html
-<a href="certificate.avif" data-lightbox><img src="certificate.avif" width="150" alt="Printmaking workshop certificate"></a>
-```
-
-For trusted content that embeds native video, audio, PDFs or inline HTML, retain `markup.goldmark.renderer.unsafe = true` in the site config. Raw media markup stays intact by default. For legacy posts, [opt in to raw media optimization](docs/v2.md#legacy-html-media) with `params.optimizeRawMedia = true` or set `optimizeRawMedia` on individual pages.
+For a linked inline image, use `{{< figure inline=true src="certificate.avif" width=150 alt="Printmaking workshop certificate" >}}`. Native `video`, `audio` and `pdf` shortcodes also work with raw HTML disabled. For older pages with trusted HTML embeds, see [legacy media migration](docs/v2.md#legacy-html-media).
 
 ## PDF previews
 

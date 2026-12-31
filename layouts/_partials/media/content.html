@@ -1,6 +1,6 @@
 {{- $html := .Content | string -}}
 {{- if or (.HasShortcode "gallery") (.HasShortcode "figure") -}}
-  {{- $html = replaceRE `(?s)<p>((?:<div class="gallery">.*?</div>|<figure class="work-figure[^"]*"[^>]*>.*?</figure>)\s*)</p>` "$1" $html -}}
+  {{- $html = replaceRE `(?s)<p>((?:<div class="gallery"[^>]*>.*?</div>|<figure class="work-figure[^"]*"[^>]*>.*?</figure>)\s*)</p>` "$1" $html -}}
 {{- end -}}
 {{- if not (.Param "optimizeRawMedia") -}}
   {{- return $html -}}

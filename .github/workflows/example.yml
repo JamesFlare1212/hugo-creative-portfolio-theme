@@ -33,3 +33,5 @@ jobs:
           test "$(grep -c 'id="artalk"' exampleSite/public/portfolio/work1/index.html)" -eq 1
           test "$(grep -c 'id="artalk"' exampleSite/public/portfolio/work2/index.html)" -eq 1
           ! grep -Eq 'id="artalk"|/js/comments\.' exampleSite/public/portfolio/work4/index.html
+      - name: Check media, nested shortcodes and component assets in both layouts
+        run: HUGO=./hugo bash tests/shortcodes.sh

@@ -11,7 +11,14 @@
 {{ with $styles | resources.Concat "css/theme.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ .RelPermalink }}">
 {{ end }}
-{{ if .HasShortcode "pdf" }}
+{{ $article := . }}
+{{ if .IsHome }}{{ $article = partial "home-page.html" . }}{{ end }}
+{{ if or ($article.HasShortcode "columns") ($article.HasShortcode "tabs") ($article.HasShortcode "callout") ($article.HasShortcode "compare") ($article.HasShortcode "carousel") }}
+  {{ with resources.Get "css/shortcodes.css" | minify | fingerprint }}
+    <link rel="stylesheet" href="{{ .RelPermalink }}">
+  {{ end }}
+{{ end }}
+{{ if $article.HasShortcode "pdf" }}
   {{ with resources.Get "css/pdf.css" | minify | fingerprint }}
     <link rel="stylesheet" href="{{ .RelPermalink }}">
   {{ end }}

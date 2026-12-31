@@ -1,0 +1,5 @@
+{{- partial "validate.html" (dict "sc" . "allowed" (slice "title" "markdown") "patterns" (dict "type" "^(note|tip|warning)$")) -}}
+<aside class="callout" data-type="{{ .Get "type" | default "note" }}">
+  <strong>{{ .Get "title" | default (humanize (.Get "type" | default "note")) }}</strong>
+  {{ partial "shortcode-body.html" (dict "sc" . "body" .InnerDeindent) }}
+</aside>

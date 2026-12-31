@@ -1,0 +1,6 @@
+{{- if not (and .Parent (eq .Parent.Name "columns")) -}}
+  {{- errorf "column must be inside columns at %s" .Position -}}
+{{- else -}}
+  {{- .Parent.Store.Add "count" 1 -}}
+  <div class="work-column">{{ partial "shortcode-body.html" (dict "sc" . "body" .InnerDeindent) }}</div>
+{{- end -}}

@@ -1,0 +1,10 @@
+{{- partial "validate.html" (dict "sc" . "allowed" (slice "label")) -}}
+{{- if lt (.Store.Get "count" | default 0) 2 }}{{ errorf "carousel requires two or more figures at %s" .Position }}{{ end -}}
+<section class="carousel" aria-label="{{ .Get "label" | default "Slideshow" }}" aria-roledescription="carousel">
+  <div class="slides" tabindex="0">{{ .Inner }}</div>
+  <div class="slide-controls" hidden>
+    <button type="button" aria-label="Previous slide">‹</button>
+    <span aria-live="polite"></span>
+    <button type="button" aria-label="Next slide">›</button>
+  </div>
+</section>

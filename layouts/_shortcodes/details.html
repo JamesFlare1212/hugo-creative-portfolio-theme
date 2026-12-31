@@ -1,4 +1,5 @@
+{{- if not (or (.Get "summary") (.Get 0)) }}{{ errorf "details requires a summary at %s" .Position }}{{ end -}}
 <details>
   <summary>{{ or (.Get "summary") (.Get 0) | .Page.RenderString }}</summary>
-  {{ .Page.RenderString (dict "display" "block") .Inner }}
+  {{ partial "shortcode-body.html" (dict "sc" . "body" .InnerDeindent) }}
 </details>

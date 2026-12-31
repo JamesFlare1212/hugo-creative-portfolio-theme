@@ -1,0 +1,7 @@
+{{- $markdown := string (.sc.Get "markdown") -}}
+{{- if and $markdown (not (in (slice "true" "false") $markdown)) }}{{ errorf "Invalid markdown option at %s" .sc.Position }}{{ end -}}
+{{- if eq $markdown "false" -}}
+  {{- .body -}}
+{{- else -}}
+  {{- .sc.Page.RenderString (dict "display" "block") .body -}}
+{{- end -}}

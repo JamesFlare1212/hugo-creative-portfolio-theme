@@ -1,0 +1,28 @@
+{{- $video := eq .Name "video" -}}
+{{- $allowed := slice "title" "caption" -}}
+{{- if $video }}{{ $allowed = $allowed | append "poster" "size" "track" "lang" }}{{ end -}}
+{{- partial "validate.html" (dict "sc" . "required" (slice "src") "allowed" $allowed "patterns" (dict "preload" "^(none|metadata|auto)$")) -}}
+{{- $src := partial "media/file.html" (dict "sc" . "src" (.Get "src")) -}}
+{{- $title := .Get "title" | default (.Get "caption") | default (humanize (path.BaseName (urls.Parse $src).Path)) -}}
+{{- $preload := .Get "preload" | default "none" -}}
+<figure class="media-player">
+  {{- if $video }}
+    {{- $size := .Get "size" | default "1280x720" -}}
+    {{- if not (findRE `^[1-9]\d*x[1-9]\d*$` $size) }}{{ errorf "video requires size WIDTHxHEIGHT at %s" .Position }}{{ end -}}
+    {{- $dims := split $size "x" -}}
+    <video controls playsinline loading="lazy" preload="{{ $preload }}" aria-label="{{ $title }}" src="{{ $src }}"
+      width="{{ index $dims 0 }}" height="{{ index $dims 1 }}"
+      style="aspect-ratio:{{ index $dims 0 }} / {{ index $dims 1 }};max-width:min(100%, 80vh * {{ index $dims 0 }} / {{ index $dims 1 }})"
+      {{- with .Get "poster" }} poster="{{ partial "media/file.html" (dict "sc" $ "src" .) }}"{{ end }}>
+      {{- with .Get "track" }}
+        <track kind="captions" src="{{ partial "media/file.html" (dict "sc" $ "src" .) }}" srclang="{{ $.Get "lang" | default site.Language.Lang }}" default>
+      {{- end }}
+      <a href="{{ $src }}">{{ $title }}</a>
+    </video>
+  {{- else }}
+    <audio controls preload="{{ $preload }}" aria-label="{{ $title }}" src="{{ $src }}">
+      <a href="{{ $src }}">{{ $title }}</a>
+    </audio>
+  {{- end }}
+  {{- with .Get "caption" }}<figcaption>{{ . }}</figcaption>{{ end }}
+</figure>

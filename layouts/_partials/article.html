@@ -15,4 +15,7 @@
     {{ $license.Publish }}
     {{ partial "script.html" "diagrams" }}
   {{ end }}
+  {{ range slice "compare" "tabs" "carousel" }}
+    {{ if $.HasShortcode . }}{{ partial "script.html" . }}{{ end }}
+  {{ end }}
 </article>
