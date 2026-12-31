@@ -9,7 +9,7 @@ cat > "$root/content/media/index.md" <<'EOF'
 title = "Media"
 +++
 
-{{< video src="film.mp4" size="720x960" title="Portrait" poster="img/portfolio/a4-paper.jpg" track="captions.vtt" lang="fr" >}}
+{{< video src="film.mp4" size="720x960" width=480 title="Portrait" poster="img/portfolio/a4-paper.jpg" track="captions.vtt" lang="fr" >}}
 
 {{< audio src="interview.m4a" title="Interview" >}}
 
@@ -38,6 +38,7 @@ for layout in grid classic; do
   media="$root/out/media/index.html"
   gallery="$root/out/components/index.html"
   grep -q 'src="/studio/media/film.mp4"' "$media"
+  grep -q 'max-width:480px' "$media"
   grep -q 'width="720" height="960"' "$media"
   grep -q 'src="/studio/media/captions.vtt" srclang="fr"' "$media"
   grep -q '<audio controls preload="none".*src="/studio/media/interview.m4a"' "$media"
@@ -48,6 +49,7 @@ for layout in grid classic; do
   grep -q 'youtube.com/embed/abcdefghijk' "$media"
   grep -q 'player.vimeo.com/video/123456' "$media"
   grep -q 'href="/studio/img/portfolio/a4-paper.jpg" download' "$gallery"
+  grep -q -- '--gallery-mobile:2' "$gallery"
   grep -q -- '--gallery-ratio:4/3' "$gallery"
   test "$(grep -o 'id="work-tab-[0-9]*"' "$gallery" | sort -u | wc -l)" -eq 2
   for js in tabs carousel compare; do

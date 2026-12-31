@@ -1,9 +1,18 @@
-{{- partial "validate.html" (dict "sc" . "patterns" (dict "columns" "^[1-6]$" "layout" "^(grid|natural)$" "ratio" "^[1-9][0-9]*[:/][1-9][0-9]*$")) -}}
+{{- partial "validate.html" (dict "sc" . "patterns" (dict "mobile" "^[1-3]$" "columns" "^[1-6]$" "layout" "^(grid|natural)$" "ratio" "^[1-9][0-9]*[:/][1-9][0-9]*$")) -}}
 {{- $ratio := replace (.Get "ratio" | default "") ":" "/" -}}
 {{- $layout := .Get "layout" -}}
+{{- $columns := .Get "columns" -}}
+{{- $mobile := .Get "mobile" -}}
+{{- if and $mobile (not $columns) }}{{ errorf "gallery mobile requires columns at %s" .Position }}{{ end -}}
 {{- if and $ratio (eq $layout "natural") }}{{ errorf "gallery ratio cannot be combined with natural layout at %s" .Position }}{{ end -}}
 {{- if and $ratio (not $layout) }}{{ $layout = "grid" }}{{ end -}}
-<div class="gallery"{{ with $layout }} data-layout="{{ . }}"{{ end }}{{ with .Get "columns" }} data-columns="{{ . }}"{{ end }}{{ if or $ratio (.Get "columns") }} style="{{ with .Get "columns" }}--gallery-columns:{{ . }};{{ end }}{{ with $ratio }}--gallery-ratio:{{ . | safeCSS }}{{ end }}"{{ end }}>
+<div class="gallery"
+  {{- with $layout }} data-layout="{{ . }}"{{ end }}
+  {{- with $columns }} data-columns="{{ . }}"{{ end }}
+  {{- if or $ratio $columns }} style="
+    {{- with $columns }}--gallery-columns:{{ . }};{{ end }}
+    {{- with $mobile }}--gallery-mobile:{{ . }};{{ end }}
+    {{- with $ratio }}--gallery-ratio:{{ . | safeCSS }}{{ end }}"{{ end }}>
   {{- with .Get "dir" -}}
     {{- $dir := . -}}
     {{- $files := readDir (path.Join "static" $dir) -}}

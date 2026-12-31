@@ -46,7 +46,7 @@ Use the **same stock** for the proof and the final print.
 
 ## Thumbnails
 
-{{< gallery columns=2 ratio="4:3" >}}
+{{< gallery columns=2 mobile=2 ratio="4:3" >}}
   {{< figure src="img/portfolio/a4-paper.jpg" alt="Letterhead" >}}
   {{< figure src="img/portfolio/business-card.jpg" alt="Printed cards" >}}
 {{< /gallery >}}

@@ -1,11 +1,11 @@
 {{- $video := eq .Name "video" -}}
 {{- $allowed := slice "title" "caption" -}}
 {{- if $video }}{{ $allowed = $allowed | append "poster" "size" "track" "lang" }}{{ end -}}
-{{- partial "validate.html" (dict "sc" . "required" (slice "src") "allowed" $allowed "patterns" (dict "preload" "^(none|metadata|auto)$")) -}}
+{{- partial "validate.html" (dict "sc" . "required" (slice "src") "allowed" $allowed "patterns" (dict "width" "^[1-9][0-9]*(px)?$" "preload" "^(none|metadata|auto)$")) -}}
 {{- $src := partial "media/file.html" (dict "sc" . "src" (.Get "src")) -}}
 {{- $title := .Get "title" | default (.Get "caption") | default (humanize (path.BaseName (urls.Parse $src).Path)) -}}
 {{- $preload := .Get "preload" | default "none" -}}
-<figure class="media-player">
+<figure class="media-player"{{ with .Get "width" }} style="max-width:{{ strings.TrimSuffix "px" (string .) }}px"{{ end }}>
   {{- if $video }}
     {{- $size := .Get "size" | default "1280x720" -}}
     {{- if not (findRE `^[1-9]\d*x[1-9]\d*$` $size) }}{{ errorf "video requires size WIDTHxHEIGHT at %s" .Position }}{{ end -}}

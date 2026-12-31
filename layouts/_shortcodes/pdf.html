@@ -1,4 +1,4 @@
-{{- partial "validate.html" (dict "sc" . "required" (slice "src") "allowed" (slice "title") "patterns" (dict "page" "^[1-9][0-9]*$" "src" "(?i)[.]pdf$")) -}}
+{{- partial "validate.html" (dict "sc" . "required" (slice "src") "allowed" (slice "title") "patterns" (dict "width" "^[1-9][0-9]*(px)?$" "page" "^[1-9][0-9]*$" "src" "(?i)[.]pdf$")) -}}
 {{- $src := .Get "src" -}}
 {{- $pdf := .Page.Resources.Get $src -}}
 {{- if not $pdf -}}
@@ -17,7 +17,7 @@
     {{- $first := index $pages (sub $page 1) -}}
     {{- $urls := slice -}}
     {{- range $pages }}{{ $urls = $urls | append .RelPermalink }}{{ end -}}
-    <figure class="pdf-document" aria-label="{{ $title }}"{{ if gt (len $pages) 1 }} data-pages="{{ $urls | jsonify }}"{{ end }}>
+    <figure class="pdf-document"{{ with .Get "width" }} style="max-width:{{ strings.TrimSuffix "px" (string .) }}px"{{ end }} aria-label="{{ $title }}"{{ if gt (len $pages) 1 }} data-pages="{{ $urls | jsonify }}"{{ end }}>
       <figcaption>
         <a class="pdf-open" href="{{ $pdf.RelPermalink }}#page={{ $page }}" target="_blank" rel="noopener" title="Open PDF in a new tab">
           {{ $title }}

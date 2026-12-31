@@ -11,7 +11,7 @@ All examples below work with Goldmark's default raw HTML policy. No separate gal
 ```md
 {{< figure src="proof.avif" alt="Blue ink on rough cream stock" width=640 caption="First proof" >}}
 
-{{< gallery columns=3 ratio="4:3" >}}
+{{< gallery columns=3 mobile=2 ratio="4:3" >}}
   {{< figure src="front.avif" alt="Cover with a die-cut circle" >}}
   {{< figure src="back.avif" alt="Back cover with the printer’s mark" >}}
 {{< /gallery >}}
@@ -22,7 +22,7 @@ All examples below work with Goldmark's default raw HTML policy. No separate gal
 | `figure` | Use `src` and meaningful `alt`. Optional `link` targets a different full-size file. The legacy `link` plus `thumb` form inserts a thumbnail suffix when `src` is omitted. Use `size="1200x800"` for intrinsic dimensions when Hugo cannot read them. |
 | Block figure | Optional `width` sets the maximum width, in pixels by default. `class`, `title`, `caption`, `attr` and `attrlink` set the figure class, heading, caption, credit and credit link. |
 | Inline figure | Set `inline=true` and supply `alt`. Optional `width` accepts pixels. The linked thumbnail stays inside the paragraph. |
-| `gallery` | With no options, use the chosen theme layout. `columns` accepts 1–6, capped at two under 48rem and one under 30rem. `layout="natural"` retains photo proportions. `layout="grid"` crops thumbnails to squares. `ratio="4:3"` or `"4/3"` implies grid and cannot be combined with natural. |
+| `gallery` | With no options, use the chosen theme layout. `columns` accepts 1–6, capped at two under 48rem and one under 30rem. With explicit columns, set `mobile` to 1–3 to override the cap below 48rem. `layout="natural"` retains photo proportions. `layout="grid"` crops thumbnails to squares. `ratio="4:3"` or `"4/3"` implies grid and cannot be combined with natural. |
 | Directory gallery | `{{< gallery dir="photos" />}}` reads `static/photos/`. `thumb` defaults to `-thumb`. Use explicit figures for custom order and descriptions. |
 
 An inline example is `{{< figure inline=true src="stamp.avif" alt="Printer’s mark" width=120 >}}`. Use a Markdown image for an unlinked illustration.
@@ -30,12 +30,12 @@ An inline example is `{{< figure inline=true src="stamp.avif" alt="Printer’s m
 ## Video and audio
 
 ```md
-{{< video src="process.mp4" size="1080x1920" title="Binding the book" poster="cover.avif" track="captions.vtt" lang="en" >}}
+{{< video src="process.mp4" size="1080x1920" width=360 title="Binding the book" poster="cover.avif" track="captions.vtt" lang="en" >}}
 
 {{< audio src="interview.m4a" title="Interview with the printer" >}}
 ```
 
-Both players require `src`. Set `title` for the accessible name and `caption` for visible text. The name falls back to the caption, then the filename. `preload` accepts `none` (default), `metadata` or `auto`. Both use native controls and include a direct link for browsers without a player.
+Both players require `src`. Optional `width` limits the player in CSS pixels. Set `title` for the accessible name and `caption` for visible text. The name falls back to the caption, then the filename. `preload` accepts `none` (default), `metadata` or `auto`. Both use native controls and include a direct link for browsers without a player.
 
 For video, use the displayed pixel dimensions as `size="WIDTHxHEIGHT"`. The default is 1280×720. The layout reserves the specified ratio and caps height at 80vh. Optional `poster` selects a still. Use `track` for WebVTT captions and `lang` for their language, defaulting to the site language. Keep transcripts near the player.
 
@@ -47,7 +47,7 @@ For video, use the displayed pixel dimensions as `size="WIDTHxHEIGHT"`. The defa
 {{< download src="patterns.zip" title="Download patterns" >}}
 ```
 
-- `pdf` needs a bundle PDF. `title` defaults to the humanized filename and `page` starts at 1. Store one image per page at `previews/book/page-0001.avif` and so on. Keep filenames zero-padded. Only the initial page is requested on first view. Without preview images, the original link remains available with an optional browser preview.
+- `pdf` needs a bundle PDF. Optional `width` limits the inline preview in CSS pixels. `title` defaults to the humanized filename and `page` starts at 1. Store one image per page at `previews/book/page-0001.avif` and so on. Keep filenames zero-padded. Only the initial page is requested on first view. Without preview images, the original link remains available with an optional browser preview.
 - The optional [preview generator](../scripts/pdf-previews.py) needs PyMuPDF and Pillow with AVIF encoding. Run `python3 themes/hugo-creative-portfolio-theme/scripts/pdf-previews.py content/portfolio/work/book.pdf` from an installed site. Commit the generated pages alongside the original. Reserve the matching preview directory for this document. Regeneration replaces its numbered pages and removes stale ones.
 - `download` needs `src`. The optional `title` defaults to the filename. Browsers can ignore the download attribute for cross-origin files.
 
